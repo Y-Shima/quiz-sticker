@@ -1,0 +1,54 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: 'quiz-sticker backend. One stack per environment (preview, production)'
+
+Parameters:
+  Env:
+    Type: String
+    AllowedValues: [preview, production]
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Description: Origins allowed by the Function URL CORS settings
+
+Globals:
+  Function:
+    Runtime: nodejs24.x
+    Architectures: [arm64]
+    Timeout: 10
+    MemorySize: 256
+
+Resources:
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2022
+        Format: esm
+        OutExtension: ['.js=.mjs']
+        EntryPoints: [src/index.ts]
+        Loader: ['.json=json']
+        Banner: ["js=import{createRequire}from'module';const require=createRequire(import.meta.url);"]
+    Properties:
+      CodeUri: functions/api
+      Handler: index.handler
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins: !Ref AllowedOrigins
+          AllowMethods: [POST]
+          AllowHeaders: [content-type]
+          MaxAge: 600
+      Environment:
+        Variables:
+          TOKEN_SECRET_PARAM: !Sub '/quiz-sticker/${Env}/token_secret'
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: ssm:GetParameter
+              Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/quiz-sticker/${Env}/token_secret'
+
+Outputs:
+  ApiUrl:
+    Value: !GetAtt ApiFunctionUrl.FunctionUrl
