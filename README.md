@@ -61,3 +61,7 @@ aws lambda invoke --function-name $F --payload '{"action":"hide","sk":"<sk from 
 ```
 
 `unhide` reverses it, and `rebuild` rewrites `ranking.json`. The ranking page reads that file through CloudFront (cached for 15 seconds).
+
+## QR codes
+
+`node scripts/make-qr.mjs [https://base.url]` writes `public/qr.html`, a printable page with QR codes for the app and the ranking (served at `/qr.html`).
