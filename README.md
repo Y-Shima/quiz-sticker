@@ -9,11 +9,15 @@ were written by the author with Kiro.
 ## Architecture
 
 - **Frontend**: Vite + TypeScript + Tailwind CSS, hosted on AWS Amplify (Gen 3).
-- **API**: AWS Lambda (Node.js 24, arm64) with a Function URL, deployed with AWS SAM (`template.yaml`).
+- **Quiz API**: AWS Lambda (Node.js 24, arm64) with a Function URL, deployed with AWS SAM (`template.yaml`).
   The quiz is stateless: questions, the shuffled choice order and the result are carried in HMAC-signed tokens.
   The client never receives the correct answer before it answers.
+- **Sticker API**: a second Lambda. It checks the name (word list + Amazon Bedrock Guardrails), counts the daily limit
+  (DynamoDB, atomic), asks Google Vertex AI (Workload Identity Federation, no stored key) for the character on a flat
+  magenta background, removes the background, puts the character on a panel and draws the text with a pixel font.
+  The selfie is only held in memory and is never stored or logged. Finished stickers go to S3, results to DynamoDB.
 
-Status: the quiz (language, name, 5 questions, result) works. Sticker generation and the ranking are in progress.
+Status: the quiz and the sticker creation (character, photo, generation, saving) work. The ranking page is in progress.
 
 ## Develop
 
@@ -29,13 +33,18 @@ cd functions/api && npm install && npm test
 ## Deploy
 
 ```bash
-node scripts/convert-questions.mjs                      # data/questions.yaml -> functions/api/questions.json
 aws ssm put-parameter --name /quiz-sticker/preview/token_secret --type SecureString --value "$(openssl rand -base64 48)"
-sam build && sam deploy --stack-name quiz-sticker-preview --resolve-s3 --capabilities CAPABILITY_IAM \
-  --parameter-overrides Env=preview "AllowedOrigins=https://<your-preview-url>,http://localhost:5173"
+# /quiz-sticker/google_credentials: a Workload Identity Federation credential configuration (no secret inside)
+./scripts/build.sh                                      # questions, shared files, sam build, native canvas module
+sam deploy --stack-name quiz-sticker-preview --resolve-s3 --capabilities CAPABILITY_NAMED_IAM \
+  --parameter-overrides Env=preview "AllowedOrigins=https://<your-preview-url>,http://localhost:5173" \
+  GcpProject=<google-project> LimitEnabled=false
 aws amplifygen3 var set VITE_API_URL <ApiUrl from the stack outputs> -e preview
+aws amplifygen3 var set VITE_STICKER_URL <StickerUrl from the stack outputs> -e preview
 aws amplifygen3 deploy
 ```
+
+`LimitEnabled=false` turns the daily limits (1 sticker per device and 30 per day, Japan time) off for development.
 
 ## License
 

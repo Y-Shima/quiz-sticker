@@ -1,3 +1,4 @@
+import { checkName } from '../api.ts'
 import { t } from '../i18n/index.ts'
 import { esc } from '../lib/html.ts'
 import { isValidName, normalizeName, sanitizeInput, NAME_MAX } from '../lib/name.ts'
@@ -41,9 +42,23 @@ export function showName(): void {
     if (!(e as InputEvent).isComposing) clean()
   })
   input.addEventListener('compositionend', clean)
-  const go = () => {
-    if (!isValidName(input.value)) return
-    state.name = normalizeName(input.value)
+  const go = async () => {
+    if (!isValidName(input.value) || next.disabled) return
+    const name = normalizeName(input.value)
+    next.disabled = true
+    try {
+      const r = await checkName(name)
+      if (!r.ok) {
+        error.textContent = r.reason === 'blocked' ? s.nameBlocked : s.nameInvalid
+        error.classList.remove('hidden')
+        return
+      }
+    } catch {
+      // the server check is repeated when the sticker is made; do not block the quiz on a network error
+    } finally {
+      next.disabled = !isValidName(input.value)
+    }
+    state.name = name
     showQuiz()
   }
   input.addEventListener('keydown', (e) => e.key === 'Enter' && go())

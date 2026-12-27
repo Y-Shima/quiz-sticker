@@ -9,15 +9,73 @@ Parameters:
   AllowedOrigins:
     Type: CommaDelimitedList
     Description: Origins allowed by the Function URL CORS settings
+  GcpProject:
+    Type: String
+    Description: Google Cloud project that serves Vertex AI
+  GoogleCredParam:
+    Type: String
+    Default: /quiz-sticker/google_credentials
+    Description: SSM parameter with the Workload Identity Federation credential configuration (contains no secret)
+  ImageModel:
+    Type: String
+    Default: gemini-nano-banana-2.1
+  LimitEnabled:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: Turn the daily sticker limits off while developing
+  LimitPerDevice:
+    Type: Number
+    Default: 1
+  LimitGlobal:
+    Type: Number
+    Default: 30
 
 Globals:
   Function:
     Runtime: nodejs24.x
     Architectures: [arm64]
-    Timeout: 10
-    MemorySize: 256
 
 Resources:
+  UsageTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: pk, AttributeType: S }]
+      KeySchema: [{ AttributeName: pk, KeyType: HASH }]
+      TimeToLiveSpecification: { AttributeName: ttl, Enabled: true }
+
+  ResultsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: event_id, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: event_id, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+
+  ImageBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true }
+
+  Guardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: !Sub 'quiz-sticker-${Env}-name-check'
+      BlockedInputMessaging: blocked
+      BlockedOutputsMessaging: blocked
+      WordPolicyConfig:
+        ManagedWordListsConfig: [{ Type: PROFANITY }]
+      ContentPolicyConfig:
+        FiltersConfig:
+          - { Type: SEXUAL, InputStrength: HIGH, OutputStrength: NONE }
+          - { Type: HATE, InputStrength: HIGH, OutputStrength: NONE }
+          - { Type: INSULTS, InputStrength: HIGH, OutputStrength: NONE }
+          - { Type: VIOLENCE, InputStrength: MEDIUM, OutputStrength: NONE }
+
   ApiFunction:
     Type: AWS::Serverless::Function
     Metadata:
@@ -28,11 +86,13 @@ Resources:
         Format: esm
         OutExtension: ['.js=.mjs']
         EntryPoints: [src/index.ts]
-        Loader: ['.json=json']
+        Loader: ['.json=json', '.txt=text']
         Banner: ["js=import{createRequire}from'module';const require=createRequire(import.meta.url);"]
     Properties:
       CodeUri: functions/api
       Handler: index.handler
+      Timeout: 10
+      MemorySize: 256
       FunctionUrlConfig:
         AuthType: NONE
         Cors:
@@ -43,12 +103,92 @@ Resources:
       Environment:
         Variables:
           TOKEN_SECRET_PARAM: !Sub '/quiz-sticker/${Env}/token_secret'
+          GUARDRAIL_ID: !Ref Guardrail
       Policies:
         - Statement:
             - Effect: Allow
               Action: ssm:GetParameter
               Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/quiz-sticker/${Env}/token_secret'
+            - Effect: Allow
+              Action: bedrock:ApplyGuardrail
+              Resource: !GetAtt Guardrail.GuardrailArn
+
+  StickerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      # The name is fixed because the Google Cloud side trusts this role by name (Workload Identity Federation).
+      RoleName: !Sub 'quiz-sticker-${Env}-sticker-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{ Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: sts:AssumeRole }]
+      ManagedPolicyArns: [!Sub 'arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole']
+      Policies:
+        - PolicyName: sticker
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/quiz-sticker/${Env}/token_secret'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${GoogleCredParam}'
+              - Effect: Allow
+                Action: [dynamodb:UpdateItem, dynamodb:PutItem, dynamodb:DeleteItem]
+                Resource: !GetAtt UsageTable.Arn
+              - Effect: Allow
+                Action: dynamodb:PutItem
+                Resource: !GetAtt ResultsTable.Arn
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub '${ImageBucket.Arn}/stickers/*'
+              - Effect: Allow
+                Action: bedrock:ApplyGuardrail
+                Resource: !GetAtt Guardrail.GuardrailArn
+
+  StickerFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2022
+        Format: esm
+        OutExtension: ['.js=.mjs']
+        EntryPoints: [src/sticker.ts]
+        External: ['@napi-rs/canvas']
+        Loader: ['.json=json', '.txt=text', '.ttf=binary', '.png=binary']
+        Banner: ["js=import{createRequire}from'module';const require=createRequire(import.meta.url);"]
+    Properties:
+      CodeUri: functions/api
+      Handler: sticker.handler
+      Role: !GetAtt StickerRole.Arn
+      Timeout: 120
+      MemorySize: 1536
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins: !Ref AllowedOrigins
+          AllowMethods: [POST]
+          AllowHeaders: [content-type]
+          MaxAge: 600
+      Environment:
+        Variables:
+          TOKEN_SECRET_PARAM: !Sub '/quiz-sticker/${Env}/token_secret'
+          GOOGLE_CRED_PARAM: !Ref GoogleCredParam
+          GCP_PROJECT: !Ref GcpProject
+          IMAGE_MODEL: !Ref ImageModel
+          USAGE_TABLE: !Ref UsageTable
+          RESULTS_TABLE: !Ref ResultsTable
+          BUCKET: !Ref ImageBucket
+          GUARDRAIL_ID: !Ref Guardrail
+          LIMIT_ENABLED: !Ref LimitEnabled
+          LIMIT_PER_DEVICE: !Ref LimitPerDevice
+          LIMIT_GLOBAL: !Ref LimitGlobal
 
 Outputs:
   ApiUrl:
     Value: !GetAtt ApiFunctionUrl.FunctionUrl
+  StickerUrl:
+    Value: !GetAtt StickerFunctionUrl.FunctionUrl
+  StickerRoleName:
+    Value: !Ref StickerRole

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { startQuiz, answer, finish, rankOf, readResult, type Question } from './quiz.ts'
+import { startQuiz, answer, finish, rankOf, readResult, tips, type Question } from './quiz.ts'
 import { verify } from './token.ts'
 
 const mk = (n: number): Question => ({
@@ -72,4 +72,21 @@ test('finish scores answers and rejects tampering', () => {
   // a quiz token is not a result token and vice versa
   assert.equal(readResult(r.token, S), null)
   assert.equal(answer(byId, f.resultToken, 0, 0, S), null)
+})
+
+test('tips excludes asked questions and easy non-trivia questions', () => {
+  const mixed: Question[] = Array.from({ length: 30 }, (_, i) => ({ ...mk(i), difficulty: i < 10 ? 'easy' : 'medium', category: i === 3 ? 'trivia' : 'practitioner' }))
+  const map = new Map(mixed.map((q) => [q.id, q]))
+  const r = startQuiz(mixed, 'ja', S)
+  const asked = new Set(r.questions.map((q) => q.id))
+  const out = tips(mixed, r.token, S)!
+  assert.equal(out.length, 3)
+  for (const o of out) {
+    const q = mixed.find((m) => m.question.ja === o.question)!
+    assert.ok(!asked.has(q.id))
+    assert.ok(q.difficulty !== 'easy' || q.category === 'trivia')
+    assert.equal(o.answer, q.choices.ja[q.correct])
+  }
+  assert.equal(tips(mixed, 'bad', S), null)
+  void map
 })

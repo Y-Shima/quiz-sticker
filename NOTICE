@@ -3,3 +3,8 @@ Third-party material
 - Press Start 2P font (assets/fonts/PressStart2P-Regular.ttf)
   Copyright 2012 The Press Start 2P Project Authors. SIL Open Font License 1.1
   (assets/fonts/OFL-PressStart2P.txt).
+
+- Bad-word list (functions/api/data/ng-en.txt)
+  From "List of Dirty, Naughty, Obscene, and Otherwise Bad Words" (LDNOOBW),
+  https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words,
+  licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Used unmodified.

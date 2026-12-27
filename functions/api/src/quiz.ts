@@ -114,3 +114,14 @@ export function readResult(token: unknown, secret: string, now = Date.now()): Re
   const r = verify<ResultToken>(token, secret, now)
   return r && r.t === 'result' ? r : null
 }
+
+/** "One-point tips" for the waiting screen: medium/hard/trivia questions that were not asked in this quiz. */
+export function tips(pool: Question[], token: unknown, secret: string, count = 3, rnd: () => number = Math.random, now = Date.now()) {
+  const t = load(token, secret, now)
+  if (!t) return null
+  const asked = new Set(t.q.map((x) => x.id))
+  const candidates = pool.filter((q) => !asked.has(q.id) && (q.difficulty !== 'easy' || q.category === 'trivia'))
+  return shuffled(candidates, rnd)
+    .slice(0, count)
+    .map((q) => ({ question: q.question[t.lang], answer: q.choices[t.lang][q.correct], explanation: q.explanation[t.lang] }))
+}

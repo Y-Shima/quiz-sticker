@@ -24,6 +24,8 @@ export async function showQuiz(): Promise<void> {
   showLoading()
   try {
     const { token, questions } = await startQuiz(getLang())
+    state.quizToken = token
+    state.reviews = []
     await runQuiz(token, questions)
   } catch {
     showError(showQuiz)
@@ -90,6 +92,7 @@ function askOne(token: string, questions: QuizQuestion[], index: number): Promis
       const fb = el.querySelector<HTMLElement>('#feedback')!
       try {
         const r = await answerQuestion(token, index, choice)
+        state.reviews.push({ question: q.question, answer: q.choices[r.correctIndex], explanation: r.explanation, correct: r.correct })
         buttons[r.correctIndex].classList.add('border-green-500', 'bg-green-50')
         if (choice !== null && !r.correct) buttons[choice].classList.add('border-red-400', 'bg-red-50')
         fb.innerHTML = `

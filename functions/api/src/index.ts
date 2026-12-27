@@ -1,7 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import { GetParameterCommand, SSMClient } from '@aws-sdk/client-ssm'
 import rawQuestions from '../questions.json' with { type: 'json' }
-import { answer, finish, isLang, startQuiz, type Question } from './quiz.ts'
+import { answer, finish, isLang, startQuiz, tips, type Question } from './quiz.ts'
+import { isBlockedByGuardrail } from './guardrail.ts'
+import { isNameBlocked } from './namecheck.ts'
+import { isValidName, normalizeName } from './name.ts'
 
 const questions = rawQuestions as Question[]
 const byId = new Map(questions.map((q) => [q.id, q]))
@@ -57,6 +60,15 @@ export const handler = async (event: UrlEvent) => {
     if (path === '/quiz/finish') {
       const r = finish(byId, body.token, body.answers, key, randomUUID())
       return r ? json(200, r) : json(400, { error: 'bad_request' })
+    }
+    if (path === '/quiz/tips') {
+      const r = tips(questions, body.token, key)
+      return r ? json(200, { tips: r }) : json(400, { error: 'bad_request' })
+    }
+    if (path === '/name/check') {
+      if (typeof body.name !== 'string' || !isValidName(body.name)) return json(200, { ok: false, reason: 'format' })
+      const name = normalizeName(body.name)
+      return json(200, isNameBlocked(name) || (await isBlockedByGuardrail(name)) ? { ok: false, reason: 'blocked' } : { ok: true })
     }
     return json(404, { error: 'not_found' })
   } catch (e) {

@@ -2,6 +2,7 @@ import { t } from '../i18n/index.ts'
 import { esc } from '../lib/html.ts'
 import { state } from '../state.ts'
 import { render } from '../ui.ts'
+import { showCharacter } from './character.ts'
 import { showLanguage } from './language.ts'
 
 export function showResult(): void {
@@ -16,8 +17,9 @@ export function showResult(): void {
       <p class="text-5xl font-extrabold ${color}">${esc(label)}</p>
       <p class="text-xl font-semibold">${esc(s.scoreOf(r.score, 5))}</p>
       <p class="text-sm text-slate-500">${esc(s.totalTime((r.timeMs / 1000).toFixed(1)))}</p>
-      <p class="rounded-lg bg-indigo-50 p-3 text-sm text-indigo-700">${esc(s.stickerSoon)}</p>
-      <button id="again" class="btn-primary mt-4">${esc(s.playAgain)}</button>
+      <button id="make" class="btn-primary mt-4">${esc(s.makeSticker)}</button>
+      <button id="again" class="btn-secondary">${esc(s.playAgain)}</button>
     </div>`)
+  el.querySelector('#make')!.addEventListener('click', showCharacter)
   el.querySelector('#again')!.addEventListener('click', showLanguage)
 }
