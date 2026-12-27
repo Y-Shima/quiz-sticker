@@ -25,7 +25,6 @@ const ja = {
     '1問あたり <span class="font-bold text-red-500">10秒</span> 以内に回答',
     '時間切れは不正解になります',
     '正解が多いほど、同点なら早いほど上位!',
-    'クイズは何回でも挑戦できます',
   ],
   startQuiz: '🚀 スタート!',
 
@@ -46,7 +45,8 @@ const ja = {
   playAgain: 'もう一度あそぶ',
 
   consentTitle: '撮影の前に',
-  limitNotice: 'ステッカーの生成は、この端末では1日1枚までです。また明日お願いします(日本時間)。',
+  limitNotice: 'ステッカーの生成は、1日1枚までです。',
+  consentName: '入力した名前はランキング画面に表示されます。',
   consentPhoto: '自撮り写真は、サーバーに保存しません。ステッカーを作るためだけに使い、すぐに破棄します。',
   consentStored: '作成したステッカーの画像は保存され、入力した名前とともにランキング画面に表示されます。',
   consentCheck: '内容を理解して同意します',
@@ -122,7 +122,6 @@ const en: Strings = {
     'Answer within <span class="font-bold text-red-500">10 seconds</span> per question',
     'Running out of time counts as wrong',
     'More correct answers rank higher; ties go to the faster player!',
-    'You can play the quiz as many times as you like',
   ],
   startQuiz: '🚀 Start!',
 
@@ -143,7 +142,8 @@ const en: Strings = {
   playAgain: 'Play again',
 
   consentTitle: 'Before you take a photo',
-  limitNotice: 'You can make 1 sticker per day on this device. Please come back tomorrow for another one (Japan time).',
+  limitNotice: 'You can make up to 1 sticker per day.',
+  consentName: 'The name you entered will be shown on the ranking screen.',
   consentPhoto: 'Your selfie is not saved on our server. It is used only to make the sticker and is discarded right after.',
   consentStored: 'The sticker image that is created is saved and shown on the ranking screen, together with the name you entered.',
   consentCheck: 'I understand and agree',
@@ -218,7 +218,6 @@ const zh: Strings = {
     '每题须在 <span class="font-bold text-red-500">10秒</span> 内作答',
     '超时视为答错',
     '答对越多排名越高,同分则用时短者靠前!',
-    '问答可以玩任意多次',
   ],
   startQuiz: '🚀 开始!',
 
@@ -239,7 +238,8 @@ const zh: Strings = {
   playAgain: '再玩一次',
 
   consentTitle: '拍照之前',
-  limitNotice: '在这台设备上,每天只能制作1张贴纸。请明天再来(日本时间)。',
+  limitNotice: '每天最多只能制作1张贴纸。',
+  consentName: '您输入的名字将显示在排行榜上。',
   consentPhoto: '您的自拍照不会保存在服务器上。仅用于制作贴纸,并在之后立即丢弃。',
   consentStored: '制作好的贴纸图片会被保存,并与您输入的名字一起显示在排行榜上。',
   consentCheck: '我已了解并同意',

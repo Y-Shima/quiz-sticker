@@ -14,9 +14,9 @@ export function showName(): void {
     <div class="screen-body">
       <div>
         <label class="mb-1 block text-sm font-medium text-gray-700" for="name">${esc(s.nameLabel)}</label>
-        <input id="name" type="text" inputmode="latin" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off"
+        <input id="name" type="text" inputmode="email" lang="en" autocomplete="off" autocorrect="off" autocapitalize="characters"
           spellcheck="false" maxlength="${NAME_MAX + 4}" enterkeyhint="done" placeholder="${esc(s.namePlaceholder)}"
-          class="w-full rounded-xl border-2 border-gray-200 px-4 py-3 text-lg focus:border-indigo-400 focus:outline-none" />
+          class="w-full rounded-xl border-2 border-gray-200 px-4 py-3 text-lg uppercase focus:border-indigo-400 focus:outline-none" />
         <p class="mt-1 text-sm text-gray-500">${esc(s.nameHint)}</p>
       </div>
       <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">${esc(s.nameNotice)}</p>

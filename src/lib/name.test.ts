@@ -10,7 +10,10 @@ test('invalid names', () => {
     assert.equal(isValidName(n), false, JSON.stringify(n))
 })
 test('normalize and sanitize', () => {
-  assert.equal(normalizeName('  a   b  '), 'a b')
-  assert.equal(sanitizeInput('Ｔaro太郎<b>'), 'arob')
-  assert.equal(sanitizeInput('Taro Jiro'), 'Taro Jiro')
+  assert.equal(normalizeName('  a   b  '), 'A B')
+  assert.equal(sanitizeInput('Ｔaro太郎<b>'), 'TAROB')
+  assert.equal(sanitizeInput('ＴＡＲＯ　ｊｉｒｏ'), 'TARO JIRO') // full-width letters (IME in full-width mode) are converted, not dropped
+  assert.equal(sanitizeInput('たろう'), '') // kana cannot be converted
+  assert.equal(sanitizeInput('Taro Jiro'), 'TARO JIRO')
+  assert.equal(sanitizeInput("o'brien"), "O'BRIEN")
 })

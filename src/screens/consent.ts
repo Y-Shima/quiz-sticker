@@ -13,7 +13,7 @@ export function showConsent(): void {
       <ul class="flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-slate-700">
         <li>${esc(s.consentPhoto)}</li>
         <li>${esc(s.consentStored)}</li>
-        <li>${esc(s.nameNotice)}</li>
+        <li>${esc(s.consentName)}</li>
       </ul>
       <label class="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm">
         <input id="agree" type="checkbox" class="h-6 w-6" />
