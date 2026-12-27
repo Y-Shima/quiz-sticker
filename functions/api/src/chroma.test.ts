@@ -18,3 +18,10 @@ test('opaqueBounds', () => {
   d[(2 * 4 + 3) * 4 + 3] = 255
   assert.deepEqual(opaqueBounds(d, 4, 4), { x: 2, y: 1, w: 2, h: 2 })
 })
+
+test('removes a pink-tinted pixel next to the background but keeps white outline and dark pixels there', () => {
+  // row: magenta | tinted pink | white | dark | magenta   (width 5)
+  const d = px([255, 0, 255], [200, 120, 200], [255, 255, 255], [20, 20, 20], [255, 0, 255])
+  keyMagenta(d, 5)
+  assert.deepEqual([0, 1, 2, 3, 4].map((i) => d[i * 4 + 3]), [0, 0, 255, 255, 0])
+})

@@ -51,7 +51,7 @@ export async function composeSticker(opts: { characterPng: Buffer; charClass: Ch
   const sctx = sc.getContext('2d')
   sctx.drawImage(src, 0, 0)
   const img = sctx.getImageData(0, 0, src.width, src.height)
-  keyMagenta(img.data)
+  keyMagenta(img.data, src.width)
   const box = opaqueBounds(img.data, src.width, src.height)
   if (!box) throw new Error('empty_character')
   sctx.putImageData(img, 0, 0)
