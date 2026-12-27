@@ -17,3 +17,4 @@ export function setLang(l: Lang): void {
   document.documentElement.lang = l
 }
 export const t = (): Strings => STRINGS[current]
+export const STRINGS_BY_LANG = STRINGS

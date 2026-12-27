@@ -3,23 +3,25 @@ import { t } from '../i18n/index.ts'
 import { esc } from '../lib/html.ts'
 import { isValidName, normalizeName, sanitizeInput, NAME_MAX } from '../lib/name.ts'
 import { state } from '../state.ts'
-import { render } from '../ui.ts'
-import { showLanguage } from './language.ts'
-import { showQuiz } from './quiz.ts'
+import { header, render } from '../ui.ts'
+import { showIntro } from './intro.ts'
+import { showStart } from './start.ts'
 
 export function showName(): void {
   const s = t()
   const el = render(`
+    ${header(s.nameTitle)}
     <div class="screen-body">
-      <h2 class="text-2xl font-bold">${esc(s.nameTitle)}</h2>
-      <label class="text-sm font-medium text-slate-700" for="name">${esc(s.nameLabel)}</label>
-      <input id="name" type="text" inputmode="latin" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off"
-        spellcheck="false" maxlength="${NAME_MAX + 4}" enterkeyhint="done" placeholder="${esc(s.namePlaceholder)}"
-        class="w-full rounded-xl border-2 border-slate-200 px-4 py-3 text-lg focus:border-indigo-400 focus:outline-none" />
-      <p class="text-sm text-slate-500">${esc(s.nameHint)}</p>
+      <div>
+        <label class="mb-1 block text-sm font-medium text-gray-700" for="name">${esc(s.nameLabel)}</label>
+        <input id="name" type="text" inputmode="latin" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off"
+          spellcheck="false" maxlength="${NAME_MAX + 4}" enterkeyhint="done" placeholder="${esc(s.namePlaceholder)}"
+          class="w-full rounded-xl border-2 border-gray-200 px-4 py-3 text-lg focus:border-indigo-400 focus:outline-none" />
+        <p class="mt-1 text-sm text-gray-500">${esc(s.nameHint)}</p>
+      </div>
       <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">${esc(s.nameNotice)}</p>
       <p id="error" class="hidden text-sm font-semibold text-red-600">${esc(s.nameInvalid)}</p>
-      <button id="next" class="btn-primary mt-auto" disabled>${esc(s.next)}</button>
+      <button id="next" class="btn-primary mt-4" disabled>${esc(s.next)}</button>
       <button id="back" class="btn-secondary">${esc(s.back)}</button>
     </div>`)
   const input = el.querySelector<HTMLInputElement>('#name')!
@@ -30,6 +32,7 @@ export function showName(): void {
   const refresh = () => {
     const ok = isValidName(input.value)
     next.disabled = !ok
+    error.textContent = s.nameInvalid
     error.classList.toggle('hidden', ok || input.value === '')
   }
   // Remove disallowed characters as they are typed (also after an IME confirms its text).
@@ -59,11 +62,11 @@ export function showName(): void {
       next.disabled = !isValidName(input.value)
     }
     state.name = name
-    showQuiz()
+    showIntro()
   }
-  input.addEventListener('keydown', (e) => e.key === 'Enter' && go())
-  next.addEventListener('click', go)
-  el.querySelector('#back')!.addEventListener('click', showLanguage)
+  input.addEventListener('keydown', (e) => e.key === 'Enter' && void go())
+  next.addEventListener('click', () => void go())
+  el.querySelector('#back')!.addEventListener('click', showStart)
   refresh()
   input.focus()
 }

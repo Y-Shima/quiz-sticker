@@ -1,6 +1,6 @@
 import './style.css'
 import { initLang } from './i18n/index.ts'
-import { showLanguage } from './screens/language.ts'
+import { showStart } from './screens/start.ts'
 
 initLang()
-showLanguage()
+showStart()

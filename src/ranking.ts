@@ -1,7 +1,7 @@
 import './style.css'
 import { getLang, initLang, setLang, t } from './i18n/index.ts'
 import { esc } from './lib/html.ts'
-import { LANGS, type Lang } from './lib/lang.ts'
+import { LANGS, type Lang } from "./lib/lang.ts"
 
 interface Entry { id: string; name: string; score: number; timeMs: number; rank: string; image: string }
 
