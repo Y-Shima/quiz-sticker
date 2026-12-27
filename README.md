@@ -49,3 +49,15 @@ aws amplifygen3 deploy
 ## License
 
 MIT. See `LICENSE` and `NOTICE`.
+
+## Operating the ranking
+
+Hide a result with an inappropriate name (the Lambda has no URL; it is invoked with your AWS credentials):
+
+```bash
+F=$(aws cloudformation describe-stacks --stack-name quiz-sticker-preview --query "Stacks[0].Outputs[?OutputKey=='AdminFunctionName'].OutputValue" --output text)
+aws lambda invoke --function-name $F --payload '{"action":"list"}' --cli-binary-format raw-in-base64-out out.json && cat out.json
+aws lambda invoke --function-name $F --payload '{"action":"hide","sk":"<sk from list>"}' --cli-binary-format raw-in-base64-out out.json
+```
+
+`unhide` reverses it, and `rebuild` rewrites `ranking.json`. The ranking page reads that file through CloudFront (cached for 15 seconds).

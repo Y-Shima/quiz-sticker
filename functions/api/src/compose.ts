@@ -36,7 +36,7 @@ function ensureFont() {
 }
 
 /** Panel + keyed character (feet at a fixed line) + text. `characterPng` is the model output on a magenta background. */
-export async function composeSticker(opts: { characterPng: Buffer; charClass: CharClass; rank: Rank; name: string }): Promise<Buffer> {
+export async function composeSticker(opts: { characterPng: Buffer; charClass: CharClass; rank: Rank; name: string }): Promise<{ png: Buffer; thumbJpeg: Buffer }> {
   ensureFont()
   const canvas = createCanvas(W, H)
   const ctx = canvas.getContext('2d')
@@ -74,5 +74,11 @@ export async function composeSticker(opts: { characterPng: Buffer; charClass: Ch
   text(label, top, lp, '#fff')
   text(opts.name, top + 8 * lp + 14, namePixel(opts.name), '#fff')
   text(EVENT_NAME, 1108, 8, '#000')
-  return canvas.toBuffer('image/png')
+  // a small JPEG for the ranking list (the full PNG is about 400 KB)
+  const thumb = createCanvas(336, 450)
+  const tctx = thumb.getContext('2d')
+  tctx.imageSmoothingEnabled = true
+  tctx.imageSmoothingQuality = 'high'
+  tctx.drawImage(canvas, 0, 0, 336, 450)
+  return { png: canvas.toBuffer('image/png'), thumbJpeg: thumb.toBuffer('image/jpeg', 85) }
 }

@@ -21,6 +21,7 @@ export function showLanguage(): void {
         ).join('')}
       </div>
       <button id="start" class="btn-primary mt-2">${esc(s.start)}</button>
+      <a href="/ranking.html" class="text-center text-sm font-semibold text-indigo-600 underline">${esc(s.rankingLink)}</a>
       <p class="mt-6 text-xs leading-relaxed text-slate-400">${esc(s.aboutQuestions)}</p>
     </div>`)
   el.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((b) =>

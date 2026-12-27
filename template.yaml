@@ -76,6 +76,92 @@ Resources:
           - { Type: INSULTS, InputStrength: HIGH, OutputStrength: NONE }
           - { Type: VIOLENCE, InputStrength: MEDIUM, OutputStrength: NONE }
 
+  ImageOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub 'quiz-sticker-${Env}-oac'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  PublicCors:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub 'quiz-sticker-${Env}-cors'
+        CorsConfig:
+          AccessControlAllowOrigins: { Items: !Ref AllowedOrigins }
+          AccessControlAllowMethods: { Items: [GET, HEAD] }
+          AccessControlAllowHeaders: { Items: ['*'] }
+          AccessControlMaxAgeSec: 600
+          OriginOverride: true
+          AccessControlAllowCredentials: false
+
+  PublicDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        HttpVersion: http2and3
+        PriceClass: PriceClass_200
+        Origins:
+          - Id: images
+            DomainName: !GetAtt ImageBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt ImageOAC.Id
+            S3OriginConfig: { OriginAccessIdentity: '' }
+        DefaultCacheBehavior:
+          TargetOriginId: images
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: !Ref PublicCors
+
+  ImageBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ImageBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: s3:GetObject
+            Resource: !Sub '${ImageBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${PublicDistribution}'
+
+  AdminFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: es2022
+        Format: esm
+        OutExtension: ['.js=.mjs']
+        EntryPoints: [src/admin.ts]
+        Banner: ["js=import{createRequire}from'module';const require=createRequire(import.meta.url);"]
+    Properties:
+      CodeUri: functions/api
+      Handler: admin.handler
+      Timeout: 30
+      MemorySize: 256
+      Environment:
+        Variables:
+          RESULTS_TABLE: !Ref ResultsTable
+          BUCKET: !Ref ImageBucket
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:Query, dynamodb:UpdateItem]
+              Resource: !GetAtt ResultsTable.Arn
+            - Effect: Allow
+              Action: s3:PutObject
+              Resource: !Sub '${ImageBucket.Arn}/ranking/*'
+
   ApiFunction:
     Type: AWS::Serverless::Function
     Metadata:
@@ -136,11 +222,14 @@ Resources:
                 Action: [dynamodb:UpdateItem, dynamodb:PutItem, dynamodb:DeleteItem]
                 Resource: !GetAtt UsageTable.Arn
               - Effect: Allow
-                Action: dynamodb:PutItem
+                Action: [dynamodb:PutItem, dynamodb:Query]
                 Resource: !GetAtt ResultsTable.Arn
               - Effect: Allow
                 Action: s3:PutObject
-                Resource: !Sub '${ImageBucket.Arn}/stickers/*'
+                Resource:
+                  - !Sub '${ImageBucket.Arn}/stickers/*'
+                  - !Sub '${ImageBucket.Arn}/thumbs/*'
+                  - !Sub '${ImageBucket.Arn}/ranking/*'
               - Effect: Allow
                 Action: bedrock:ApplyGuardrail
                 Resource: !GetAtt Guardrail.GuardrailArn
@@ -192,3 +281,8 @@ Outputs:
     Value: !GetAtt StickerFunctionUrl.FunctionUrl
   StickerRoleName:
     Value: !Ref StickerRole
+  PublicUrl:
+    Description: CloudFront URL for ranking/ranking.json and stickers/*
+    Value: !Sub 'https://${PublicDistribution.DomainName}'
+  AdminFunctionName:
+    Value: !Ref AdminFunction

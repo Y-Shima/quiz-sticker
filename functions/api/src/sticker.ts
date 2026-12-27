@@ -5,6 +5,7 @@ import { composeSticker, isCharClass } from './compose.ts'
 import { isBlockedByGuardrail } from './guardrail.ts'
 import { isNameBlocked } from './namecheck.ts'
 import { readResult } from './quiz.ts'
+import { publishRanking } from './ranking.ts'
 import { claimNonce, consume, release, releaseNonce } from './usage.ts'
 import { generateCharacter } from './vertex.ts'
 import { isValidName, normalizeName } from './name.ts'
@@ -86,12 +87,14 @@ export const handler = async (event: UrlEvent) => {
 
     // --- generate and compose (the photo only lives in this function's memory) ---
     const character = await generateCharacter(photo, b.charClass, result.rank)
-    const png = await composeSticker({ characterPng: character, charClass: b.charClass, rank: result.rank, name })
+    const { png, thumbJpeg } = await composeSticker({ characterPng: character, charClass: b.charClass, rank: result.rank, name })
 
     // --- store the finished sticker and the result ---
     const id = randomUUID()
     const stickerKey = `stickers/${id}.png`
     await s3.send(new PutObjectCommand({ Bucket: env('BUCKET'), Key: stickerKey, Body: png, ContentType: 'image/png', CacheControl: 'public, max-age=31536000, immutable' }))
+    const thumbKey = `thumbs/${id}.jpg`
+    await s3.send(new PutObjectCommand({ Bucket: env('BUCKET'), Key: thumbKey, Body: thumbJpeg, ContentType: 'image/jpeg', CacheControl: 'public, max-age=31536000, immutable' }))
     await ddb.send(new PutItemCommand({
       TableName: env('RESULTS_TABLE'),
       Item: {
@@ -104,10 +107,17 @@ export const handler = async (event: UrlEvent) => {
         rank: { S: result.rank },
         class: { S: b.charClass },
         sticker_key: { S: stickerKey },
+        thumb_key: { S: thumbKey },
         hidden: { BOOL: false },
         created_at: { S: new Date().toISOString() },
       },
     }))
+    // the sticker is already made; a failure to refresh the ranking must not fail the request (the next result refreshes it)
+    try {
+      await publishRanking(env('RESULTS_TABLE'), env('BUCKET'))
+    } catch (e) {
+      console.error('ranking_publish_failed', e instanceof Error ? e.name : e)
+    }
     return json(200, { id, rank: result.rank, score: result.score, image: png.toString('base64') })
   } catch (e) {
     // a failed generation is not counted and the result can be used again
