@@ -46,3 +46,19 @@ export function opaqueBounds(data: Uint8ClampedArray, width: number, height: num
       }
   return maxX < 0 ? null : { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 }
 }
+
+/** True when the image already has a real alpha channel (a transparent cut-out), so no background needs to be keyed out. */
+export function hasTransparency(data: Uint8ClampedArray): boolean {
+  let transparent = 0
+  const pixels = data.length / 4
+  for (let i = 3; i < data.length; i += 4) if (data[i] < 250) transparent++
+  return transparent > pixels * 0.05
+}
+
+/**
+ * A model cut-out can carry faint stray alpha values (1 to 15) over the whole frame, which would make the
+ * bounding box as large as the picture. Alpha values below `min` are set to 0.
+ */
+export function cleanAlpha(data: Uint8ClampedArray, min = 64): void {
+  for (let i = 3; i < data.length; i += 4) if (data[i] < min) data[i] = 0
+}

@@ -18,7 +18,7 @@ Parameters:
     Description: SSM parameter with the Workload Identity Federation credential configuration (contains no secret)
   ImageModel:
     Type: String
-    Default: gemini-nano-banana-2.1
+    Default: gemini-nano-banana-3
   LimitEnabled:
     Type: String
     Default: 'true'

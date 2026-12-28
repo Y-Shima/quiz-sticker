@@ -6,7 +6,7 @@ import panelHero from '../assets/panels/panel_hero.png'
 import panelMage from '../assets/panels/panel_mage.png'
 import panelMonk from '../assets/panels/panel_monk.png'
 import panelWarrior from '../assets/panels/panel_warrior.png'
-import { keyMagenta, opaqueBounds } from './chroma.ts'
+import { cleanAlpha, hasTransparency, keyMagenta, opaqueBounds } from './chroma.ts'
 import type { Rank } from './quiz.ts'
 
 export const CLASSES = ['warrior', 'hero', 'mage', 'healer', 'monk', 'gambler'] as const
@@ -57,7 +57,8 @@ export async function composeSticker(opts: { characterPng: Buffer; charClass: Ch
   const sctx = sc.getContext('2d')
   sctx.drawImage(src, 0, 0)
   const img = sctx.getImageData(0, 0, src.width, src.height)
-  keyMagenta(img.data, src.width)
+  if (hasTransparency(img.data)) cleanAlpha(img.data) // a transparent cut-out needs no keying, only a clean-up
+  else keyMagenta(img.data, src.width)
   const box = opaqueBounds(img.data, src.width, src.height)
   if (!box) throw new Error('empty_character')
   sctx.putImageData(img, 0, 0)
