@@ -208,18 +208,18 @@ questions:
   choices:
     ja:
     - Amazon ECS
-    - Amazon EC2
-    - AWS Lambda
+    - Amazon RDS
+    - Amazon CloudFront
     - Amazon S3
     en:
     - Amazon ECS
-    - Amazon EC2
-    - AWS Lambda
+    - Amazon RDS
+    - Amazon CloudFront
     - Amazon S3
     zh:
     - Amazon ECS
-    - Amazon EC2
-    - AWS Lambda
+    - Amazon RDS
+    - Amazon CloudFront
     - Amazon S3
   correct: 0
   explanation:
@@ -380,17 +380,17 @@ questions:
     ja:
     - AWS Organizations
     - AWS IAM
-    - AWS Control Tower
+    - Amazon Route 53
     - AWS Config
     en:
     - AWS Organizations
     - AWS IAM
-    - AWS Control Tower
+    - Amazon Route 53
     - AWS Config
     zh:
     - AWS Organizations
     - AWS IAM
-    - AWS Control Tower
+    - Amazon Route 53
     - AWS Config
   correct: 0
   explanation:
@@ -430,9 +430,9 @@ questions:
   category: trivia
   difficulty: easy
   question:
-    ja: AWSが最初にサービスを公開した年は？
-    en: In what year did AWS first launch services?
-    zh: AWS首次推出服务是在哪一年？
+    ja: AWSが Amazon S3 を公開した年は？
+    en: In what year did AWS launch Amazon S3?
+    zh: AWS在哪一年推出了Amazon S3？
   choices:
     ja:
     - 2006年
@@ -451,9 +451,10 @@ questions:
     - 2010年
   correct: 0
   explanation:
-    ja: AWSは2006年にAmazon S3とAmazon EC2を公開し、クラウドコンピューティングの時代を切り開きました。
-    en: AWS launched Amazon S3 and EC2 in 2006, pioneering the era of cloud computing.
-    zh: AWS于2006年推出Amazon S3和EC2，开创了云计算时代。
+    ja: AWSは2006年3月にAmazon S3を、同年8月にAmazon EC2（ベータ）を公開し、クラウドコンピューティングの時代を切り開きました。
+    en: AWS launched Amazon S3 in March 2006 and Amazon EC2 (beta) that August, pioneering
+      the era of cloud computing.
+    zh: AWS于2006年3月推出Amazon S3，同年8月推出Amazon EC2测试版，开创了云计算时代。
 - id: q017
   category: trivia
   difficulty: easy
@@ -479,9 +480,10 @@ questions:
     - AWS Lambda
   correct: 0
   explanation:
-    ja: Amazon S3は2006年3月14日に公開された、AWSで最初の主要サービスです。
-    en: Amazon S3 was launched on March 14, 2006, as the first major AWS service.
-    zh: Amazon S3于2006年3月14日推出，是AWS的第一个主要服务。
+    ja: Amazon S3は2006年3月14日に公開された、AWSの代表的な初期サービスです。
+    en: Amazon S3 was launched on March 14, 2006, and is one of the earliest and best-known
+      AWS services.
+    zh: Amazon S3于2006年3月14日推出，是AWS最具代表性的早期服务之一。
 - id: q018
   category: trivia
   difficulty: medium
@@ -600,9 +602,9 @@ questions:
   category: practitioner
   difficulty: easy
   question:
-    ja: リクエストをHTTP/HTTPSレベルで振り分けるELBは？
-    en: Which ELB type routes traffic at the HTTP/HTTPS layer?
-    zh: 哪种ELB在HTTP/HTTPS层路由流量？
+    ja: パスやホスト名に基づいてリクエストを振り分けるELBは？
+    en: Which ELB type routes requests based on path or host name?
+    zh: 哪种ELB可根据路径或主机名路由请求？
   choices:
     ja:
     - ALB
@@ -621,9 +623,10 @@ questions:
     - GWLB
   correct: 0
   explanation:
-    ja: ALB（Application Load Balancer）はHTTP/HTTPS層で動作します。
-    en: ALB operates at the application layer (HTTP/HTTPS).
-    zh: ALB在应用层（HTTP/HTTPS）运行。
+    ja: ALB（Application Load Balancer）はHTTP/HTTPS層で動作し、パスやホスト名に基づいてルーティングできます。
+    en: ALB operates at the application layer (HTTP/HTTPS) and can route by path or
+      host name.
+    zh: ALB在应用层（HTTP/HTTPS）运行，可根据路径或主机名进行路由。
 - id: q023
   category: practitioner
   difficulty: easy
@@ -971,17 +974,17 @@ questions:
     ja:
     - Fargate
     - EC2
-    - Lightsail
+    - S3
     - Outposts
     en:
     - Fargate
     - EC2
-    - Lightsail
+    - S3
     - Outposts
     zh:
     - Fargate
     - EC2
-    - Lightsail
+    - S3
     - Outposts
   correct: 0
   explanation:
@@ -1316,19 +1319,19 @@ questions:
   choices:
     ja:
     - SES
-    - SNS
+    - S3
     - SQS
-    - Pinpoint
+    - Athena
     en:
     - SES
-    - SNS
+    - S3
     - SQS
-    - Pinpoint
+    - Athena
     zh:
     - SES
-    - SNS
+    - S3
     - SQS
-    - Pinpoint
+    - Athena
   correct: 0
   explanation:
     ja: SES（Simple Email Service）はメール送受信を行うサービスです。
@@ -1570,17 +1573,17 @@ questions:
     ja:
     - Inferentia
     - Graviton
-    - Trainium
+    - Amazon S3
     - Nitro
     en:
     - Inferentia
     - Graviton
-    - Trainium
+    - Amazon S3
     - Nitro
     zh:
     - Inferentia
     - Graviton
-    - Trainium
+    - Amazon S3
     - Nitro
   correct: 0
   explanation:
@@ -1960,7 +1963,7 @@ questions:
   category: practitioner
   difficulty: medium
   question:
-    ja: アカウントに権限の境界を設定する仕組みは？
+    ja: 組織内のアカウントに許可できる権限の上限を設定する仕組みは？
     en: What restricts permissions across an organization?
     zh: 什么用于限制整个组织的权限？
   choices:
@@ -2430,13 +2433,13 @@ questions:
     - Amazon Redshift
   correct: 0
   explanation:
-    ja: AWS Quick Sight（旧Amazon QuickSight）は、ダッシュボード作成などBI向けの可視化サービスです。2025年10月にQuick
-      Suiteの一部となり、2026年11月に名称がAWS Quick Sightになりました。
+    ja: AWS Quick Sight（旧Amazon QuickSight）は、ダッシュボード作成などBI向けの可視化サービスで、AWS Quick（旧Amazon
+      Quick Suite）の中の機能として提供されています。
     en: AWS Quick Sight (formerly Amazon QuickSight) is a BI service for creating
-      dashboards and visualizations. It became part of Quick Suite in October 2025
-      and was renamed AWS Quick Sight in November 2026.
-    zh: AWS Quick Sight（原Amazon QuickSight）是用于创建仪表板等的商业智能可视化服务。2025年10月成为Quick Suite的一部分，2026年11月更名为AWS
-      Quick Sight。
+      dashboards and visualizations, offered as a component of AWS Quick (formerly
+      Amazon Quick Suite).
+    zh: AWS Quick Sight（原Amazon QuickSight）是用于创建仪表板等的商业智能可视化服务，作为AWS Quick（原Amazon
+      Quick Suite）的一部分提供。
 - id: q094
   category: practitioner
   difficulty: easy
@@ -2608,34 +2611,6 @@ questions:
     ja: AWS CodeDeployはEC2やLambdaへのデプロイを自動化します。
     en: AWS CodeDeploy automates deployment to EC2/Lambda.
     zh: AWS CodeDeploy可自动部署代码到EC2/Lambda。
-- id: q105
-  category: practitioner
-  difficulty: easy
-  question:
-    ja: フルスタックWebアプリ開発を支援するサービスは？
-    en: Which service helps build full-stack web apps?
-    zh: 哪个服务用于开发全栈Web应用？
-  choices:
-    ja:
-    - AWS Amplify
-    - Amazon AppSync
-    - Amazon API Gateway
-    - AWS CDK
-    en:
-    - AWS Amplify
-    - Amazon AppSync
-    - Amazon API Gateway
-    - AWS CDK
-    zh:
-    - AWS Amplify
-    - Amazon AppSync
-    - Amazon API Gateway
-    - AWS CDK
-  correct: 0
-  explanation:
-    ja: AWS Amplifyはフルスタックアプリ開発を支援します。
-    en: AWS Amplify helps build full-stack apps.
-    zh: AWS Amplify用于开发全栈Web应用。
 - id: q117
   category: practitioner
   difficulty: easy
@@ -2787,17 +2762,17 @@ questions:
   choices:
     ja:
     - Memcached
-    - Redis
+    - Amazon S3
     - DynamoDB
     - Aurora
     en:
     - Memcached
-    - Redis
+    - Amazon S3
     - DynamoDB
     - Aurora
     zh:
     - Memcached
-    - Redis
+    - Amazon S3
     - DynamoDB
     - Aurora
   correct: 0
@@ -3151,17 +3126,17 @@ questions:
   choices:
     ja:
     - Amazon GuardDuty
-    - AWS Macie
+    - Amazon Macie
     - Amazon Inspector
     - AWS Shield
     en:
     - Amazon GuardDuty
-    - AWS Macie
+    - Amazon Macie
     - Amazon Inspector
     - AWS Shield
     zh:
     - Amazon GuardDuty
-    - AWS Macie
+    - Amazon Macie
     - Amazon Inspector
     - AWS Shield
   correct: 0
@@ -3180,17 +3155,17 @@ questions:
     ja:
     - Amazon Inspector
     - Amazon GuardDuty
-    - AWS Macie
+    - Amazon Macie
     - AWS Config
     en:
     - Amazon Inspector
     - Amazon GuardDuty
-    - AWS Macie
+    - Amazon Macie
     - AWS Config
     zh:
     - Amazon Inspector
     - Amazon GuardDuty
-    - AWS Macie
+    - Amazon Macie
     - AWS Config
   correct: 0
   explanation:
@@ -3236,17 +3211,17 @@ questions:
     ja:
     - AWS Security Hub
     - Amazon GuardDuty
-    - AWS Macie
+    - Amazon Macie
     - AWS WAF
     en:
     - AWS Security Hub
     - Amazon GuardDuty
-    - AWS Macie
+    - Amazon Macie
     - AWS WAF
     zh:
     - AWS Security Hub
     - Amazon GuardDuty
-    - AWS Macie
+    - Amazon Macie
     - AWS WAF
   correct: 0
   explanation:
@@ -3409,9 +3384,9 @@ questions:
   category: trivia
   difficulty: medium
   question:
-    ja: AWSの気候関連の誓約の名称は？
-    en: What is AWS's climate commitment called?
-    zh: AWS的气候承诺被称为什么？
+    ja: Amazonが共同創設した気候関連の誓約の名称は？
+    en: What is the climate pledge co-founded by Amazon called?
+    zh: 亚马逊共同创立的气候承诺被称为什么？
   choices:
     ja:
     - The Climate Pledge
@@ -3430,7 +3405,7 @@ questions:
     - Net Positive Program
   correct: 0
   explanation:
-    ja: The Climate Pledgeは2040年までのカーボンニュートラルを目指す誓約です。
+    ja: The Climate Pledgeは2040年までに事業全体でネットゼロカーボンを目指す誓約です。
     en: The Climate Pledge aims for net-zero carbon by 2040.
     zh: The Climate Pledge旨在到2040年实现净零碳排放。
 - id: q147
@@ -3838,17 +3813,17 @@ questions:
     - AWS Lake Formation
     - AWS Glue
     - Amazon Athena
-    - AWS DataZone
+    - Amazon DataZone
     en:
     - AWS Lake Formation
     - AWS Glue
     - Amazon Athena
-    - AWS DataZone
+    - Amazon DataZone
     zh:
     - AWS Lake Formation
     - AWS Glue
     - Amazon Athena
-    - AWS DataZone
+    - Amazon DataZone
   correct: 0
   explanation:
     ja: AWS Lake Formationはデータレイクの構築と権限管理を簡単にします。
@@ -3863,25 +3838,25 @@ questions:
     zh: 哪个服务处理数据编目和治理？
   choices:
     ja:
-    - AWS DataZone
-    - AWS Lake Formation
-    - Amazon QuickSight
-    - AWS Glue
+    - Amazon DataZone
+    - Amazon Athena
+    - Amazon Redshift
+    - Amazon S3
     en:
-    - AWS DataZone
-    - AWS Lake Formation
-    - Amazon QuickSight
-    - AWS Glue
+    - Amazon DataZone
+    - Amazon Athena
+    - Amazon Redshift
+    - Amazon S3
     zh:
-    - AWS DataZone
-    - AWS Lake Formation
-    - Amazon QuickSight
-    - AWS Glue
+    - Amazon DataZone
+    - Amazon Athena
+    - Amazon Redshift
+    - Amazon S3
   correct: 0
   explanation:
-    ja: AWS DataZoneはデータの発見・共有・ガバナンスを支援します。
-    en: AWS DataZone helps discover, share, and govern data.
-    zh: AWS DataZone帮助发现、共享和治理数据。
+    ja: Amazon DataZoneはデータの発見・共有・ガバナンスを支援します。
+    en: Amazon DataZone helps discover, share, and govern data.
+    zh: Amazon DataZone帮助发现、共享和治理数据。
 - id: q175
   category: practitioner
   difficulty: easy
@@ -4279,7 +4254,7 @@ questions:
     zh: 云计算的一大好处是无需大量前期资本投入。
 - id: q190
   category: trivia
-  difficulty: hard
+  difficulty: easy
   question:
     ja: 使った分だけ支払うAWSの料金モデルは？
     en: Which AWS pricing model charges based on actual usage?
@@ -4289,17 +4264,17 @@ questions:
     - オンデマンド
     - リザーブド
     - Savings Plans
-    - スポット
+    - ハードウェアの購入
     en:
     - On-Demand
     - Reserved
     - Savings Plans
-    - Spot
+    - Hardware purchase
     zh:
     - 按需实例
     - 预留实例
     - 节省计划
-    - 竞价实例
+    - 购买硬件
   correct: 0
   explanation:
     ja: オンデマンドは使用した分だけ支払う従量課金モデルです。
@@ -4427,18 +4402,18 @@ questions:
   choices:
     ja:
     - Amazon EventBridge Pipes
-    - Amazon SQS
-    - AWS Step Functions
+    - Amazon RDS
+    - Amazon Athena
     - AWS Glue
     en:
     - Amazon EventBridge Pipes
-    - Amazon SQS
-    - AWS Step Functions
+    - Amazon RDS
+    - Amazon Athena
     - AWS Glue
     zh:
     - Amazon EventBridge Pipes
-    - Amazon SQS
-    - AWS Step Functions
+    - Amazon RDS
+    - Amazon Athena
     - AWS Glue
   correct: 0
   explanation:
@@ -4710,18 +4685,18 @@ questions:
   choices:
     ja:
     - AWS Global Accelerator
-    - Amazon Route 53
-    - Amazon CloudFront
+    - AWS CloudTrail
+    - AWS Config
     - AWS Direct Connect
     en:
     - AWS Global Accelerator
-    - Amazon Route 53
-    - Amazon CloudFront
+    - AWS CloudTrail
+    - AWS Config
     - AWS Direct Connect
     zh:
     - AWS Global Accelerator
-    - Amazon Route 53
-    - Amazon CloudFront
+    - AWS CloudTrail
+    - AWS Config
     - AWS Direct Connect
   correct: 0
   explanation:
@@ -5165,23 +5140,23 @@ questions:
     ja:
     - Amazon EKS Anywhere
     - Amazon ECS Anywhere
-    - AWS Outposts
+    - Amazon S3
     - AWS Local Zones
     en:
     - Amazon EKS Anywhere
     - Amazon ECS Anywhere
-    - AWS Outposts
+    - Amazon S3
     - AWS Local Zones
     zh:
     - Amazon EKS Anywhere
     - Amazon ECS Anywhere
-    - AWS Outposts
+    - Amazon S3
     - AWS Local Zones
   correct: 0
   explanation:
-    ja: Amazon EKS Anywhereはオンプレミスでのクラスタ管理を可能にします。
-    en: Amazon EKS Anywhere enables cluster management on-premises.
-    zh: Amazon EKS Anywhere支持在本地管理集群。
+    ja: Amazon EKS Anywhereは、オンプレミスでKubernetesクラスターを運用できるようにします。
+    en: Amazon EKS Anywhere lets you run Kubernetes clusters on-premises.
+    zh: Amazon EKS Anywhere支持在本地运行Kubernetes集群。
 - id: q239
   category: practitioner
   difficulty: medium
@@ -5193,17 +5168,17 @@ questions:
     ja:
     - Amazon ECS Anywhere
     - Amazon EKS Anywhere
-    - AWS Outposts
+    - Amazon RDS
     - AWS Fargate
     en:
     - Amazon ECS Anywhere
     - Amazon EKS Anywhere
-    - AWS Outposts
+    - Amazon RDS
     - AWS Fargate
     zh:
     - Amazon ECS Anywhere
     - Amazon EKS Anywhere
-    - AWS Outposts
+    - Amazon RDS
     - AWS Fargate
   correct: 0
   explanation:
@@ -5281,17 +5256,17 @@ questions:
   choices:
     ja:
     - AWS Cost Explorer
-    - AWS Budgets
+    - AWS CloudTrail
     - AWS Trusted Advisor
     - AWS Config
     en:
     - AWS Cost Explorer
-    - AWS Budgets
+    - AWS CloudTrail
     - AWS Trusted Advisor
     - AWS Config
     zh:
     - AWS Cost Explorer
-    - AWS Budgets
+    - AWS CloudTrail
     - AWS Trusted Advisor
     - AWS Config
   correct: 0
@@ -6438,17 +6413,17 @@ questions:
   choices:
     ja:
     - AWS Entity Resolution
-    - AWS Glue
+    - Amazon Athena
     - AWS Clean Rooms
     - AWS Lake Formation
     en:
     - AWS Entity Resolution
-    - AWS Glue
+    - Amazon Athena
     - AWS Clean Rooms
     - AWS Lake Formation
     zh:
     - AWS Entity Resolution
-    - AWS Glue
+    - Amazon Athena
     - AWS Clean Rooms
     - AWS Lake Formation
   correct: 0
@@ -6720,17 +6695,17 @@ questions:
     - AWS Distro for OpenTelemetry
     - AWS X-Ray SDK
     - CloudWatch Agent
-    - AWS OTel Collector
+    - AWS CodeGuru Profiler
     en:
     - AWS Distro for OpenTelemetry
     - AWS X-Ray SDK
     - CloudWatch Agent
-    - AWS OTel Collector
+    - AWS CodeGuru Profiler
     zh:
     - AWS Distro for OpenTelemetry
     - AWS X-Ray SDK
     - CloudWatch Agent
-    - AWS OTel Collector
+    - AWS CodeGuru Profiler
   correct: 0
   explanation:
     ja: AWS Distro for OpenTelemetry（ADOT）はテレメトリデータ収集を提供します。
@@ -6789,13 +6764,12 @@ questions:
     - 15分钟
   correct: 0
   explanation:
-    ja: 2026年11月19日に、オンデマンドのLambda関数の最大タイムアウトが、2018年から続いた15分から30分に引き上げられました。Lambda
-      Managed Instancesの非同期呼び出しは最大90分、durable functionsは最大1年実行できます。
-    en: On November 19, 2026, the maximum timeout for on-demand Lambda functions was
-      raised from 15 minutes, the limit since 2018, to 30 minutes. Asynchronous invocations
-      on Lambda Managed Instances can run up to 90 minutes, and durable functions
-      up to one year.
-    zh: 2026年11月19日，按需Lambda函数的最大超时时间从2018年起的15分钟提高到30分钟。Lambda Managed Instances上的异步调用最长90分钟，durable
+    ja: オンデマンドのLambda関数の最大タイムアウトは30分です（以前は2018年から続いた15分）。Lambda Managed Instancesの非同期呼び出しは最大90分、durable
+      functionsは最大1年実行できます。
+    en: The maximum timeout for on-demand Lambda functions is 30 minutes (it was 15
+      minutes before). Asynchronous invocations on Lambda Managed Instances can run
+      up to 90 minutes, and durable functions up to one year.
+    zh: 按需Lambda函数的最大超时时间为30分钟（此前为15分钟）。Lambda Managed Instances上的异步调用最长90分钟，durable
       functions最长可运行1年。
 - id: q296
   category: trivia
@@ -6814,10 +6788,9 @@ questions:
     zh: *id001
   correct: 0
   explanation:
-    ja: S3の単一オブジェクトの最大サイズは50TBです（2025年12月に5TBから引き上げ）。
-    en: The maximum size of a single S3 object is 50TB (increased from 5TB in December
-      2025).
-    zh: 单个S3对象的最大大小为50TB（2025年12月从5TB提升）。
+    ja: S3の単一オブジェクトの最大サイズは50TBです（以前は5TB）。
+    en: The maximum size of a single S3 object is 50TB (it was 5TB before).
+    zh: 单个S3对象的最大大小为50TB（此前为5TB）。
 - id: q297
   category: trivia
   difficulty: medium
@@ -6884,18 +6857,18 @@ questions:
   choices:
     ja:
     - AWS Local Zones
-    - AWS Wavelength
-    - AWS Outposts
+    - Amazon S3
+    - AWS Config
     - AWS Direct Connect
     en:
     - AWS Local Zones
-    - AWS Wavelength
-    - AWS Outposts
+    - Amazon S3
+    - AWS Config
     - AWS Direct Connect
     zh:
     - AWS Local Zones
-    - AWS Wavelength
-    - AWS Outposts
+    - Amazon S3
+    - AWS Config
     - AWS Direct Connect
   correct: 0
   explanation:
@@ -7136,17 +7109,17 @@ questions:
   choices:
     ja:
     - AWS SCT
-    - AWS DMS
+    - Amazon Athena
     - AWS Glue
     - AWS Config
     en:
     - AWS SCT
-    - AWS DMS
+    - Amazon Athena
     - AWS Glue
     - AWS Config
     zh:
     - AWS SCT
-    - AWS DMS
+    - Amazon Athena
     - AWS Glue
     - AWS Config
   correct: 0
@@ -7299,31 +7272,30 @@ questions:
   category: trivia
   difficulty: medium
   question:
-    ja: 2026年12月時点で、CloudFrontのPoP（エッジ拠点）数はおよそいくつ？
-    en: Approximately how many CloudFront Points of Presence (PoPs) exist as of December
-      2026?
-    zh: 截至2026年12月，CloudFront的PoP（边缘节点）数量大约是多少？
+    ja: CloudFrontのPoP（エッジ拠点）数はおよそいくつ？
+    en: Approximately how many CloudFront Points of Presence (PoPs) exist?
+    zh: CloudFront的PoP（边缘节点）数量大约是多少？
   choices:
     ja:
-    - 約750
+    - 700以上
     - 約100
     - 約300
     - 約500
     en:
-    - About 750
+    - More than 700
     - About 100
     - About 300
     - About 500
     zh:
-    - 约750个
+    - 700个以上
     - 约100个
     - 约300个
     - 约500个
   correct: 0
   explanation:
-    ja: Amazon CloudFrontは世界中に750以上のPoP（エッジ拠点）を持っています。
-    en: Amazon CloudFront has more than 750 Points of Presence (PoPs) worldwide.
-    zh: Amazon CloudFront在全球拥有超过750个PoP（边缘节点）。
+    ja: Amazon CloudFrontは世界中に700以上のPoP（エッジ拠点）を持っています。
+    en: Amazon CloudFront has more than 700 Points of Presence (PoPs) worldwide.
+    zh: Amazon CloudFront在全球拥有700多个PoP（边缘节点）。
 - id: q315
   category: trivia
   difficulty: medium
@@ -7922,9 +7894,9 @@ questions:
   category: trivia
   difficulty: medium
   question:
-    ja: AWSの最初の顧客と言われる企業は？
-    en: Which company is said to be AWS's first customer?
-    zh: 据说AWS的第一个客户是哪家公司？
+    ja: AWSは、どの会社の内部インフラの課題を解決するために生まれた？
+    en: AWS originated to solve the internal infrastructure challenges of which company?
+    zh: AWS最初是为解决哪家公司的内部基础设施问题而诞生的？
   choices:
     ja:
     - Amazon自身
@@ -8458,17 +8430,17 @@ questions:
     - クラスターエンドポイント
     - リーダーエンドポイント
     - カスタムエンドポイント
-    - インスタンスエンドポイント
+    - VPCエンドポイント
     en:
     - Cluster endpoint
     - Reader endpoint
     - Custom endpoint
-    - Instance endpoint
+    - VPC endpoint
     zh:
     - 集群端点
     - 读取器端点
     - 自定义端点
-    - 实例端点
+    - VPC端点
   correct: 0
   explanation:
     ja: クラスターエンドポイントはプライマリインスタンスに接続し、書き込みを処理します。
@@ -8673,10 +8645,11 @@ questions:
     - AgentCore
   correct: 0
   explanation:
-    ja: Amazon Route 53 Global Resolverは複数リージョン横断でDNS名前解決するグローバルDNSサービスで、2026年3月GAです。
-    en: Amazon Route 53 Global Resolver is a global DNS service that resolves DNS
-      names across multiple regions, GA in March 2026.
-    zh: Amazon Route 53 Global Resolver是一种跨多个区域解析DNS名称的全球DNS服务，于2026年3月GA。
+    ja: Amazon Route 53 Global Resolverは、公開ドメインとRoute 53プライベートホストゾーンを、エニーキャストアドレスで名前解決できる、インターネットから到達可能なDNSリゾルバーで、2026年3月にGAしました。
+    en: Amazon Route 53 Global Resolver is an internet-reachable DNS resolver with
+      anycast addresses that resolves public domains and Route 53 private hosted zones.
+      It became generally available (GA) in March 2026.
+    zh: Amazon Route 53 Global Resolver是可通过互联网访问的DNS解析器，使用任播地址解析公共域名和Route 53私有托管区域，于2026年3月正式发布（GA）。
 - id: q365
   category: practitioner
   difficulty: easy
@@ -9076,9 +9049,11 @@ questions:
     - AgentCore Browser
   correct: 0
   explanation:
-    ja: 2025年12月に、品質評価（Evaluations）とポリシー制御（Policy）が追加されました。
-    en: Quality evaluations and policy controls were added in December 2025.
-    zh: 2025年12月新增了质量评估（Evaluations）和策略控制（Policy）。
+    ja: AgentCoreの品質評価（Evaluations）とポリシー制御（Policy）は、2025年12月にプレビューで発表され、2026年3月に一般提供（GA）されました。
+    en: AgentCore quality evaluations (Evaluations) and policy controls (Policy) were
+      announced in preview in December 2025 and became generally available (GA) in
+      March 2026.
+    zh: AgentCore的质量评估（Evaluations）和策略控制（Policy）于2025年12月以预览版发布，并于2026年3月正式发布（GA）。
 - id: q379
   category: ai
   difficulty: easy
@@ -10835,26 +10810,26 @@ questions:
     zh: 哪个工具可查看使用AWS所产生的碳排放？
   choices:
     ja:
-    - Customer Carbon Footprint Tool
+    - AWS Sustainability（旧Customer Carbon Footprint Tool）
     - AWS Cost Explorer
     - AWS Health Dashboard
     - AWS Compute Optimizer
     en:
-    - Customer Carbon Footprint Tool
+    - AWS Sustainability (formerly Customer Carbon Footprint Tool)
     - AWS Cost Explorer
     - AWS Health Dashboard
     - AWS Compute Optimizer
     zh:
-    - Customer Carbon Footprint Tool
+    - AWS Sustainability（原Customer Carbon Footprint Tool）
     - AWS Cost Explorer
     - AWS Health Dashboard
     - AWS Compute Optimizer
   correct: 0
   explanation:
-    ja: Customer Carbon Footprint Toolは、AWS利用に伴う炭素排出量の推定値を示します。
-    en: The Customer Carbon Footprint Tool shows estimated carbon emissions from your
-      AWS usage.
-    zh: Customer Carbon Footprint Tool显示使用AWS所产生的碳排放估算值。
+    ja: AWS Sustainability（旧Customer Carbon Footprint Tool）は、AWS利用に伴う炭素排出量の推定値を示します。
+    en: AWS Sustainability (formerly the Customer Carbon Footprint Tool) shows estimated
+      carbon emissions from your AWS usage.
+    zh: AWS Sustainability（原Customer Carbon Footprint Tool）显示使用AWS所产生的碳排放估算值。
 - id: q440
   category: practitioner
   difficulty: easy

@@ -5,7 +5,7 @@
 Answer 5 AWS quiz questions and get a pixel-art sticker of yourself. Built for the
 *Amplify your Ideas* hackathon. Unofficial: not affiliated with AWS, and not an AWS certification exam.
 
-The quiz questions in `data/questions.yaml` (464 questions in Japanese, English and Chinese)
+The quiz questions in `data/questions.yaml` (463 questions in Japanese, English and Chinese)
 were written by the author with Kiro.
 
 ## How it works
