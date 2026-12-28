@@ -7,6 +7,7 @@ import { showResult } from './result.ts'
 
 const QUESTION_MS = 10_000
 const FEEDBACK_MS = 1200
+const TRIVIA_FEEDBACK_MS = 3500 // long enough to read the trivia note
 
 function showLoading(): void {
   render(`<div class="flex flex-1 flex-col items-center justify-center gap-4"><div class="spinner"></div><p class="text-gray-500">${esc(t().quizLoading)}</p></div>`)
@@ -64,7 +65,7 @@ function askOne(token: string, questions: QuizQuestion[], index: number): Promis
       <div class="screen-body gap-4">
         <div class="h-2 w-full overflow-hidden rounded-full bg-gray-200"><div id="timer-bar" class="h-full w-full rounded-full bg-indigo-500"></div></div>
         <div class="rounded-xl bg-white p-4 shadow-sm">
-          ${q.trivia ? `<p class="mb-2 text-sm font-bold text-amber-600">${esc(s.triviaBadge)}</p><p class="mb-3 text-xs leading-relaxed text-gray-500">${esc(s.triviaNote)}</p>` : ''}
+          ${q.trivia ? `<p class="mb-2 text-sm font-bold text-amber-600">${esc(s.triviaBadge)}</p>` : ''}
           <p class="text-lg font-bold leading-relaxed text-slate-800">${esc(q.question)}</p>
         </div>
         <div class="space-y-3">
@@ -75,6 +76,7 @@ function askOne(token: string, questions: QuizQuestion[], index: number): Promis
             )
             .join('')}
         </div>
+        ${q.trivia ? `<p id="trivia-note" class="hidden rounded-lg bg-amber-50 p-3 text-sm leading-relaxed text-amber-800">${esc(s.triviaNote)}</p>` : ''}
       </div>`)
     const bar = el.querySelector<HTMLElement>('#timer-bar')!
     const text = el.querySelector<HTMLElement>('#timer-text')!
@@ -112,7 +114,9 @@ function askOne(token: string, questions: QuizQuestion[], index: number): Promis
       } catch {
         // the score is decided by the server at the end; keep going
       }
-      setTimeout(() => resolve({ choice, ms }), FEEDBACK_MS)
+      // the trivia note appears together with the answer check
+      el.querySelector('#trivia-note')?.classList.remove('hidden')
+      setTimeout(() => resolve({ choice, ms }), q.trivia ? TRIVIA_FEEDBACK_MS : FEEDBACK_MS)
     }
     buttons.forEach((b) => b.addEventListener('click', () => void settle(Number(b.dataset.k))))
   })
