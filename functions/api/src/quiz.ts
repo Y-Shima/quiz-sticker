@@ -61,6 +61,7 @@ export function startQuiz(pool: Question[], lang: Lang, secret: string, rnd: () 
     id: p.id,
     question: p.question[lang],
     choices: q[i].order.map((o) => p.choices[lang][o]),
+    trivia: p.category === 'trivia', // shown with a "trivia" badge: not part of the exam scope
   }))
   return { token, questions }
 }
@@ -116,7 +117,7 @@ export function readResult(token: unknown, secret: string, now = Date.now()): Re
 }
 
 /** "One-point tips" for the waiting screen: medium/hard/trivia questions that were not asked in this quiz. */
-export function tips(pool: Question[], token: unknown, secret: string, count = 3, rnd: () => number = Math.random, now = Date.now()) {
+export function tips(pool: Question[], token: unknown, secret: string, count = 1, rnd: () => number = Math.random, now = Date.now()) {
   const t = load(token, secret, now)
   if (!t) return null
   const asked = new Set(t.q.map((x) => x.id))

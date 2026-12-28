@@ -2,7 +2,7 @@ import { getLang, setLang, STRINGS_BY_LANG, t } from '../i18n/index.ts'
 import { esc } from '../lib/html.ts'
 import { LANGS, type Lang } from '../lib/lang.ts'
 import { render } from '../ui.ts'
-import { showName } from './name.ts'
+import { showIntro } from './intro.ts'
 
 const LABEL: Record<Lang, string> = { ja: '日本語', en: 'English', zh: '中文' }
 
@@ -44,5 +44,5 @@ export function showStart(): void {
       showStart()
     }),
   )
-  el.querySelector('#btn-start')!.addEventListener('click', showName)
+  el.querySelector('#btn-start')!.addEventListener('click', showIntro)
 }

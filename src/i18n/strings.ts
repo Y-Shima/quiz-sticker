@@ -2,7 +2,7 @@ import type { Lang } from '../lib/lang.ts'
 
 const ja = {
   appTitle: 'Quiz Challenge',
-  startDesc: 'AWSクイズに挑戦して<br>オリジナルステッカーをゲットしよう!',
+  startDesc: 'AWS資格の勉強に挑戦して<br>オリジナルステッカーをゲットしよう!',
   startButton: 'チャレンジ開始 🚀',
   rankingLink: 'ランキングを見る',
   aboutQuestions: 'クイズの問題は、作者が Kiro を使って独自に作成しました。非公式のアプリで、AWS認定試験ではありません。',
@@ -18,7 +18,7 @@ const ja = {
   back: '戻る',
 
   introTitle: 'AWSクイズチャレンジ 🎯',
-  welcome: (name: string) => `ようこそ、<span class="font-bold text-indigo-600">${name}</span> さん!`,
+  welcome: 'ようこそ!',
   rulesTitle: '📋 ルール',
   rules: [
     '4択クイズ × <span class="font-bold">5問</span>',
@@ -43,6 +43,12 @@ const ja = {
   secondsTotal: (s: string) => `${s}秒`,
   createSticker: '✨ ステッカーを作成する',
   playAgain: 'もう一度あそぶ',
+
+  triviaBadge: '💡 トリビア',
+  triviaNote: '勉強の合間のおまけ問題です。試験には出ませんが、サービスの背景を知ると覚えやすくなります。',
+  stickerNote: '作成できるのは1日1枚です。点数に納得してから作ろう。',
+  statusChecking: '確認中...',
+  todayBest: (score: number, sec: string) => `今日のベスト: ${score} / 5 ・ ${sec}秒`,
 
   consentTitle: '撮影の前に',
   limitNotice: 'ステッカーの生成は、1日1枚までです。',
@@ -76,7 +82,7 @@ const ja = {
   generateFailed: '今回はステッカーを作れませんでした。この回は数えていないので、もう一度お試しください。',
   limitDevice: 'この端末では、今日のステッカーはもう作成済みです。また明日お試しください(日本時間)。',
   limitGlobal: '本日の生成は上限に達しました。また明日(日本時間の0時以降)お試しください。',
-  limitReachedCanQuiz: 'クイズはいつでも遊べます。',
+  limitReachedCanQuiz: 'クイズは練習として、何回でも遊べます。',
   usedResult: 'この結果はすでに使われています。もう一度クイズに挑戦してください。',
 
   completeTitle: '🎉 完成!',
@@ -99,7 +105,7 @@ export type Strings = typeof ja
 
 const en: Strings = {
   appTitle: 'Quiz Challenge',
-  startDesc: 'Take the AWS quiz and<br>get your own original sticker!',
+  startDesc: 'Study for your AWS certification and<br>earn your own original sticker!',
   startButton: 'Start the challenge 🚀',
   rankingLink: 'View the ranking',
   aboutQuestions: 'The quiz questions were written by the author with Kiro. This is an unofficial app and is not an AWS certification exam.',
@@ -115,7 +121,7 @@ const en: Strings = {
   back: 'Back',
 
   introTitle: 'AWS Quiz Challenge 🎯',
-  welcome: (name) => `Welcome, <span class="font-bold text-indigo-600">${name}</span>!`,
+  welcome: 'Welcome!',
   rulesTitle: '📋 Rules',
   rules: [
     'Multiple choice × <span class="font-bold">5 questions</span>',
@@ -140,6 +146,12 @@ const en: Strings = {
   secondsTotal: (s) => `${s} s`,
   createSticker: '✨ Make my sticker',
   playAgain: 'Play again',
+
+  triviaBadge: '💡 Trivia',
+  triviaNote: 'A bonus question for a break. It is not on the exam, but knowing the background of a service can help you remember it.',
+  stickerNote: 'You can make only 1 sticker per day. Make it when you are happy with your score.',
+  statusChecking: 'Checking...',
+  todayBest: (score, sec) => `Today\'s best: ${score} / 5 · ${sec} s`,
 
   consentTitle: 'Before you take a photo',
   limitNotice: 'You can make up to 1 sticker per day.',
@@ -173,7 +185,7 @@ const en: Strings = {
   generateFailed: 'We could not make the sticker this time. This attempt was not counted, so please try again.',
   limitDevice: 'You have already made today\'s sticker on this device. Please try again tomorrow (Japan time).',
   limitGlobal: 'Today\'s sticker limit has been reached. Please come back tomorrow (after 0:00 Japan time).',
-  limitReachedCanQuiz: 'The quiz is always open, so feel free to play again.',
+  limitReachedCanQuiz: 'You can keep playing the quiz for practice.',
   usedResult: 'This result has already been used. Please play the quiz again.',
 
   completeTitle: '🎉 Done!',
@@ -195,7 +207,7 @@ const en: Strings = {
 
 const zh: Strings = {
   appTitle: 'Quiz Challenge',
-  startDesc: '挑战AWS问答,<br>获得专属原创贴纸!',
+  startDesc: '学习AWS认证知识,<br>赢取专属原创贴纸!',
   startButton: '开始挑战 🚀',
   rankingLink: '查看排行榜',
   aboutQuestions: '问答题目由作者使用 Kiro 原创。本应用为非官方应用,并非AWS认证考试。',
@@ -211,7 +223,7 @@ const zh: Strings = {
   back: '返回',
 
   introTitle: 'AWS问答挑战 🎯',
-  welcome: (name) => `欢迎,<span class="font-bold text-indigo-600">${name}</span>!`,
+  welcome: '欢迎!',
   rulesTitle: '📋 规则',
   rules: [
     '四选一问答 × <span class="font-bold">5题</span>',
@@ -236,6 +248,12 @@ const zh: Strings = {
   secondsTotal: (s) => `${s}秒`,
   createSticker: '✨ 制作贴纸',
   playAgain: '再玩一次',
+
+  triviaBadge: '💡 冷知识',
+  triviaNote: '学习间隙的趣味题。不会出现在考试中,但了解服务背景有助于记忆。',
+  stickerNote: '每天只能制作1张贴纸。对成绩满意后再制作吧。',
+  statusChecking: '确认中...',
+  todayBest: (score, sec) => `今日最佳: ${score} / 5 · ${sec}秒`,
 
   consentTitle: '拍照之前',
   limitNotice: '每天最多只能制作1张贴纸。',
@@ -269,7 +287,7 @@ const zh: Strings = {
   generateFailed: '这次未能制作贴纸。本次不计入次数,请重试。',
   limitDevice: '这台设备今天已经制作过贴纸了。请明天再试(日本时间)。',
   limitGlobal: '今天的生成次数已达上限。请明天(日本时间0点以后)再来。',
-  limitReachedCanQuiz: '问答随时都可以玩。',
+  limitReachedCanQuiz: '问答可以作为练习,玩多少次都行。',
   usedResult: '此结果已被使用。请重新挑战问答。',
 
   completeTitle: '🎉 完成!',

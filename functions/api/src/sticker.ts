@@ -6,7 +6,7 @@ import { isBlockedByGuardrail } from './guardrail.ts'
 import { isNameBlocked } from './namecheck.ts'
 import { readResult } from './quiz.ts'
 import { publishRanking } from './ranking.ts'
-import { claimNonce, consume, release, releaseNonce } from './usage.ts'
+import { claimNonce, consume, release, releaseNonce, status } from './usage.ts'
 import { generateCharacter } from './vertex.ts'
 import { isValidName, normalizeName } from './name.ts'
 import { SSMClient, GetParameterCommand } from '@aws-sdk/client-ssm'
@@ -42,12 +42,32 @@ interface UrlEvent {
   requestContext?: { http?: { method?: string } }
 }
 
+/** Can this device make a sticker today? Only reads the counters; /sticker/generate still enforces the limits. */
+async function statusRoute(event: UrlEvent) {
+  let b: { deviceId?: unknown }
+  try {
+    b = JSON.parse(event.isBase64Encoded && event.body ? Buffer.from(event.body, 'base64').toString('utf8') : (event.body ?? ''))
+  } catch {
+    return json(400, { error: 'bad_json' })
+  }
+  if (typeof b?.deviceId !== 'string' || !DEVICE_ID.test(b.deviceId)) return json(400, { error: 'bad_device' })
+  if (!limitEnabled()) return json(200, { available: true })
+  try {
+    return json(200, await status(env('USAGE_TABLE'), b.deviceId, num('LIMIT_PER_DEVICE', 1), num('LIMIT_GLOBAL', 30)))
+  } catch (e) {
+    console.error('status_failed', e instanceof Error ? e.name : e)
+    return json(200, { available: true }) // do not block the user on a read error; generation enforces the limits
+  }
+}
+
 /** SK of the ranking: higher score first, then shorter time, then id. */
 export const rankingSk = (score: number, timeMs: number, id: string) =>
   `${String(100 - score).padStart(3, '0')}#${String(timeMs).padStart(9, '0')}#${id}`
 
 export const handler = async (event: UrlEvent) => {
-  if (event.requestContext?.http?.method !== 'POST' || event.rawPath !== '/sticker/generate') return json(404, { error: 'not_found' })
+  if (event.requestContext?.http?.method !== 'POST') return json(404, { error: 'not_found' })
+  if (event.rawPath === '/sticker/status') return statusRoute(event)
+  if (event.rawPath !== '/sticker/generate') return json(404, { error: 'not_found' })
   const raw = event.isBase64Encoded && event.body ? Buffer.from(event.body, 'base64').toString('utf8') : (event.body ?? '')
   if (raw.length > MAX_BODY) return json(413, { error: 'too_large' })
   let b: Record<string, unknown>

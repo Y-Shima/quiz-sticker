@@ -25,6 +25,7 @@ test('start returns 5 questions with no answers or explanations', () => {
   const r = startQuiz(pool, 'ja', S)
   assert.equal(r.questions.length, 5)
   assert.equal(new Set(r.questions.map((q) => q.id)).size, 5)
+  assert.ok(r.questions.every((q) => typeof q.trivia === 'boolean'))
   const json = JSON.stringify(r.questions)
   assert.ok(!json.includes('correct') && !json.includes('explanation') && !/E\d/.test(json))
   for (const q of r.questions) assert.equal(q.choices.length, 4)
@@ -79,8 +80,9 @@ test('tips excludes asked questions and easy non-trivia questions', () => {
   const map = new Map(mixed.map((q) => [q.id, q]))
   const r = startQuiz(mixed, 'ja', S)
   const asked = new Set(r.questions.map((q) => q.id))
-  const out = tips(mixed, r.token, S)!
+  const out = tips(mixed, r.token, S, 3)!
   assert.equal(out.length, 3)
+  assert.equal(tips(mixed, r.token, S)!.length, 1) // one tip by default
   for (const o of out) {
     const q = mixed.find((m) => m.question.ja === o.question)!
     assert.ok(!asked.has(q.id))

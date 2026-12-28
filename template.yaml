@@ -219,7 +219,7 @@ Resources:
                   - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/quiz-sticker/${Env}/token_secret'
                   - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${GoogleCredParam}'
               - Effect: Allow
-                Action: [dynamodb:UpdateItem, dynamodb:PutItem, dynamodb:DeleteItem]
+                Action: [dynamodb:UpdateItem, dynamodb:PutItem, dynamodb:DeleteItem, dynamodb:GetItem]
                 Resource: !GetAtt UsageTable.Arn
               - Effect: Allow
                 Action: [dynamodb:PutItem, dynamodb:Query]

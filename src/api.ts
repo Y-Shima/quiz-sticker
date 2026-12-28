@@ -2,7 +2,7 @@ import type { Lang } from './lib/lang.ts'
 
 const BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
 
-export interface QuizQuestion { id: string; question: string; choices: string[] }
+export interface QuizQuestion { id: string; question: string; choices: string[]; trivia: boolean }
 export interface StartResponse { token: string; questions: QuizQuestion[] }
 export interface AnswerResponse { correct: boolean; correctIndex: number; explanation: string }
 export type Rank = 'BEGINNER' | 'DEVELOPER' | 'EXPERT'
@@ -54,4 +54,22 @@ export async function generateSticker(body: {
   const json = (await res.json().catch(() => ({}))) as { error?: string }
   if (!res.ok) throw new StickerError(json.error ?? `http_${res.status}`)
   return json as never
+}
+
+export type Availability = { available: true } | { available: false; reason: 'device_limit' | 'global_limit' }
+
+/** Can this device still make a sticker today? A network error counts as "yes": the sticker API enforces the limits. */
+export async function getStatus(deviceId: string): Promise<Availability> {
+  try {
+    const res = await fetch(`${STICKER_BASE}/sticker/status`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ deviceId }),
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!res.ok) return { available: true }
+    return (await res.json()) as Availability
+  } catch {
+    return { available: true }
+  }
 }

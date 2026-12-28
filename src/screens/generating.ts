@@ -20,6 +20,7 @@ const cardHtml = (c: Card) => `
 export async function showGenerating(): Promise<void> {
   const s = t()
   const wrong = state.reviews.filter((r) => !r.correct)
+  state.tips = []
   const perfect = wrong.length === 0 && state.result?.score === 5
   const el = render(`
     <div class="flex flex-1 flex-col items-center justify-center px-6">
@@ -42,9 +43,10 @@ export async function showGenerating(): Promise<void> {
     // a few "one-point tips" from questions that were not asked, while the sticker is being made
     getTips(state.quizToken)
       .then(({ tips }) => {
-        if (tips.length === 0 || !extra.isConnected) return
-        extra.insertAdjacentHTML('beforeend', `<div class="mt-4 max-h-48 space-y-3 overflow-y-auto px-1">
-          <p class="text-sm font-bold text-gray-600">${esc(s.tipHeader)}</p>${tips.map(cardHtml).join('')}</div>`)
+        state.tips = tips.slice(0, 1) // one tip; the completion screen shows the same one
+        if (state.tips.length === 0 || !extra.isConnected) return
+        extra.insertAdjacentHTML('beforeend', `<div class="mt-4 space-y-3 px-1">
+          <p class="text-sm font-bold text-gray-600">${esc(s.tipHeader)}</p>${state.tips.map(cardHtml).join('')}</div>`)
       })
       .catch(() => undefined)
   }

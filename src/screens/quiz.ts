@@ -63,7 +63,10 @@ function askOne(token: string, questions: QuizQuestion[], index: number): Promis
       </div>
       <div class="screen-body gap-4">
         <div class="h-2 w-full overflow-hidden rounded-full bg-gray-200"><div id="timer-bar" class="h-full w-full rounded-full bg-indigo-500"></div></div>
-        <div class="rounded-xl bg-white p-4 shadow-sm"><p class="text-lg font-bold leading-relaxed text-slate-800">${esc(q.question)}</p></div>
+        <div class="rounded-xl bg-white p-4 shadow-sm">
+          ${q.trivia ? `<p class="mb-2 text-sm font-bold text-amber-600">${esc(s.triviaBadge)}</p><p class="mb-3 text-xs leading-relaxed text-gray-500">${esc(s.triviaNote)}</p>` : ''}
+          <p class="text-lg font-bold leading-relaxed text-slate-800">${esc(q.question)}</p>
+        </div>
         <div class="space-y-3">
           ${q.choices
             .map(

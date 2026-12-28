@@ -2,7 +2,7 @@ import { t } from '../i18n/index.ts'
 import { esc } from '../lib/html.ts'
 import { header, render } from '../ui.ts'
 import { showCamera } from './camera.ts'
-import { showResult } from './result.ts'
+import { showName } from './name.ts'
 
 export function showConsent(): void {
   const s = t()
@@ -26,5 +26,5 @@ export function showConsent(): void {
   const next = el.querySelector<HTMLButtonElement>('#next')!
   agree.addEventListener('change', () => (next.disabled = !agree.checked))
   next.addEventListener('click', showCamera)
-  el.querySelector('#back')!.addEventListener('click', showResult)
+  el.querySelector('#back')!.addEventListener('click', showName)
 }

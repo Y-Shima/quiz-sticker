@@ -4,8 +4,10 @@ import { esc } from '../lib/html.ts'
 import { isValidName, normalizeName, sanitizeInput, NAME_MAX } from '../lib/name.ts'
 import { state } from '../state.ts'
 import { header, render } from '../ui.ts'
-import { showIntro } from './intro.ts'
-import { showStart } from './start.ts'
+import { showConsent } from './consent.ts'
+import { showResult } from './result.ts'
+
+const NAME_KEY = 'quiz-sticker.name'
 
 export function showName(): void {
   const s = t()
@@ -27,7 +29,7 @@ export function showName(): void {
   const input = el.querySelector<HTMLInputElement>('#name')!
   const next = el.querySelector<HTMLButtonElement>('#next')!
   const error = el.querySelector<HTMLElement>('#error')!
-  input.value = state.name
+  input.value = state.name || sanitizeInput(localStorage.getItem(NAME_KEY) ?? '')
 
   const refresh = () => {
     const ok = isValidName(input.value)
@@ -62,11 +64,12 @@ export function showName(): void {
       next.disabled = !isValidName(input.value)
     }
     state.name = name
-    showIntro()
+    localStorage.setItem(NAME_KEY, name) // offered again next time
+    showConsent()
   }
   input.addEventListener('keydown', (e) => e.key === 'Enter' && void go())
   next.addEventListener('click', () => void go())
-  el.querySelector('#back')!.addEventListener('click', showStart)
+  el.querySelector('#back')!.addEventListener('click', showResult)
   refresh()
   input.focus()
 }

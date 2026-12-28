@@ -1,4 +1,4 @@
-import { DynamoDBClient, DeleteItemCommand, PutItemCommand, TransactWriteItemsCommand, TransactionCanceledException } from '@aws-sdk/client-dynamodb'
+import { DynamoDBClient, DeleteItemCommand, GetItemCommand, PutItemCommand, TransactWriteItemsCommand, TransactionCanceledException } from '@aws-sdk/client-dynamodb'
 
 const ddb = new DynamoDBClient({})
 const jstDay = (now = Date.now()) => new Date(now + 9 * 3600_000).toISOString().slice(0, 10)
@@ -73,4 +73,25 @@ export async function releaseNonce(table: string, nonce: string): Promise<void> 
   } catch (e) {
     console.error('release_nonce_failed', e instanceof Error ? e.name : e)
   }
+}
+
+export type Availability = { available: true } | { available: false; reason: 'device_limit' | 'global_limit' }
+
+/** Pure decision, kept apart from DynamoDB so it can be tested. The device limit is reported first. */
+export function decide(deviceCount: number, globalCount: number, perDevice: number, global: number): Availability {
+  if (deviceCount >= perDevice) return { available: false, reason: 'device_limit' }
+  if (globalCount >= global) return { available: false, reason: 'global_limit' }
+  return { available: true }
+}
+
+const countOf = async (table: string, pk: string): Promise<number> => {
+  const r = await ddb.send(new GetItemCommand({ TableName: table, Key: { pk: { S: pk } }, ProjectionExpression: '#c', ExpressionAttributeNames: { '#c': 'count' } }))
+  return Number(r.Item?.count?.N ?? 0)
+}
+
+/** Reads today's counters (JST) without counting anything. */
+export async function status(table: string, device: string, perDevice: number, global: number, now = Date.now()): Promise<Availability> {
+  const day = jstDay(now)
+  const [d, g] = await Promise.all([countOf(table, `${day}#device#${device}`), countOf(table, `${day}#global`)])
+  return decide(d, g, perDevice, global)
 }
