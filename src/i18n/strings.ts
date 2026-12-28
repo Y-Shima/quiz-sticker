@@ -46,9 +46,7 @@ const ja = {
 
   triviaBadge: '💡 トリビア',
   triviaNote: '勉強の合間のおまけ問題です。試験には出ませんが、サービスの背景を知ると覚えやすくなります。',
-  stickerNote: '作成できるのは1日1枚です。点数に納得してから作ろう。',
   statusChecking: '確認中...',
-  todayBest: (score: number, sec: string) => `今日のベスト: ${score} / 5 ・ ${sec}秒`,
 
   consentTitle: '撮影の前に',
   limitNotice: 'ステッカーの生成は、1日1枚までです。',
@@ -80,7 +78,7 @@ const ja = {
   answerLabel: '正解',
   failedTitle: '生成に失敗しました',
   generateFailed: '今回はステッカーを作れませんでした。この回は数えていないので、もう一度お試しください。',
-  limitDevice: 'この端末では、今日のステッカーはもう作成済みです。また明日お試しください(日本時間)。',
+  limitDevice: 'ステッカーは1日1枚までです。今日の分は作成済みです。また明日お試しください(日本時間)。',
   limitGlobal: '本日の生成は上限に達しました。また明日(日本時間の0時以降)お試しください。',
   limitReachedCanQuiz: 'クイズは練習として、何回でも遊べます。',
   usedResult: 'この結果はすでに使われています。もう一度クイズに挑戦してください。',
@@ -149,9 +147,7 @@ const en: Strings = {
 
   triviaBadge: '💡 Trivia',
   triviaNote: 'A bonus question for a break. It is not on the exam, but knowing the background of a service can help you remember it.',
-  stickerNote: 'You can make only 1 sticker per day. Make it when you are happy with your score.',
   statusChecking: 'Checking...',
-  todayBest: (score, sec) => `Today\'s best: ${score} / 5 · ${sec} s`,
 
   consentTitle: 'Before you take a photo',
   limitNotice: 'You can make up to 1 sticker per day.',
@@ -183,7 +179,7 @@ const en: Strings = {
   answerLabel: 'Answer',
   failedTitle: 'Could not make the sticker',
   generateFailed: 'We could not make the sticker this time. This attempt was not counted, so please try again.',
-  limitDevice: 'You have already made today\'s sticker on this device. Please try again tomorrow (Japan time).',
+  limitDevice: 'You can make 1 sticker per day, and today\'s is already made. Please try again tomorrow (Japan time).',
   limitGlobal: 'Today\'s sticker limit has been reached. Please come back tomorrow (after 0:00 Japan time).',
   limitReachedCanQuiz: 'You can keep playing the quiz for practice.',
   usedResult: 'This result has already been used. Please play the quiz again.',
@@ -251,9 +247,7 @@ const zh: Strings = {
 
   triviaBadge: '💡 冷知识',
   triviaNote: '学习间隙的趣味题。不会出现在考试中,但了解服务背景有助于记忆。',
-  stickerNote: '每天只能制作1张贴纸。对成绩满意后再制作吧。',
   statusChecking: '确认中...',
-  todayBest: (score, sec) => `今日最佳: ${score} / 5 · ${sec}秒`,
 
   consentTitle: '拍照之前',
   limitNotice: '每天最多只能制作1张贴纸。',
@@ -285,7 +279,7 @@ const zh: Strings = {
   answerLabel: '正确答案',
   failedTitle: '生成失败',
   generateFailed: '这次未能制作贴纸。本次不计入次数,请重试。',
-  limitDevice: '这台设备今天已经制作过贴纸了。请明天再试(日本时间)。',
+  limitDevice: '每天只能制作1张贴纸,今天的已经制作过了。请明天再试(日本时间)。',
   limitGlobal: '今天的生成次数已达上限。请明天(日本时间0点以后)再来。',
   limitReachedCanQuiz: '问答可以作为练习,玩多少次都行。',
   usedResult: '此结果已被使用。请重新挑战问答。',
