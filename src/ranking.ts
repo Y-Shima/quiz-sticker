@@ -44,7 +44,7 @@ function view(): void {
   app.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((b) =>
     b.addEventListener('click', () => {
       setLang(b.dataset.lang as Lang)
-      document.title = `Quiz Sticker - ${t().rankingTitle}`
+      document.title = `AWS Quiz Challenge - ${t().rankingTitle}`
       view()
     }),
   )
@@ -68,7 +68,7 @@ async function load(): Promise<void> {
 }
 
 initLang()
-document.title = `Quiz Sticker - ${t().rankingTitle}`
+document.title = `AWS Quiz Challenge - ${t().rankingTitle}`
 view()
 void load()
 setInterval(() => document.visibilityState === 'visible' && void load(), REFRESH_MS)

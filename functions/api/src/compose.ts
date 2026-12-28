@@ -23,7 +23,11 @@ const FEET_Y = 850
 const MAX_CHAR_H = 650
 const PANEL_BOTTOM = 1080 // bottom edge of the coloured panel (see scripts/make-panels.py)
 const LINE_GAP = 14 // between the rank line and the name
-const EVENT_NAME = 'QUIZ STICKER'
+const EVENT_NAME = 'AWS QUIZ'
+const EVENT_MAX_WIDTH = 800 // the line under the panel may be a little wider than the panel, but must stay inside the image
+
+/** Size of one font pixel for the line under the panel: 8 when it fits, smaller for longer text. */
+export const eventPixel = (text: string) => Math.max(1, Math.min(8, Math.floor(EVENT_MAX_WIDTH / (8 * text.length))))
 
 /** Size of one font pixel for the rank line and the name, so that short text is bigger (coarser). */
 export const rankPixel = (label: string) => Math.min(10, Math.floor(576 / (8 * label.length)))
@@ -38,7 +42,7 @@ function ensureFont() {
 }
 
 /** Panel + keyed character (feet at a fixed line) + text. `characterPng` is the model output on a magenta background. */
-export async function composeSticker(opts: { characterPng: Buffer; charClass: CharClass; rank: Rank; name: string }): Promise<{ png: Buffer; thumbJpeg: Buffer }> {
+export async function composeSticker(opts: { characterPng: Buffer; charClass: CharClass; rank: Rank; name: string; eventName?: string; eventDot?: number }): Promise<{ png: Buffer; thumbJpeg: Buffer }> {
   ensureFont()
   const canvas = createCanvas(W, H)
   const ctx = canvas.getContext('2d')
@@ -88,10 +92,12 @@ export async function composeSticker(opts: { characterPng: Buffer; charClass: Ch
   }
   text(label, labelTop, li.ascent, lp, '#fff')
   text(opts.name, nameTop, ni.ascent, np, '#fff')
-  ctx.font = `${8 * 8}px PressStart2P`
+  const eventName = opts.eventName ?? EVENT_NAME
+  const ep = opts.eventDot ?? eventPixel(eventName)
+  ctx.font = `${8 * ep}px PressStart2P`
   ctx.fillStyle = '#000'
   ctx.textBaseline = 'top'
-  ctx.fillText(EVENT_NAME, W / 2, 1108)
+  ctx.fillText(eventName, W / 2, 1108 + (64 - 8 * ep) / 2) // keep the line centred on the same middle
 
   // a small JPEG for the ranking list (the full PNG is about 400 KB)
   const thumb = createCanvas(336, 450)

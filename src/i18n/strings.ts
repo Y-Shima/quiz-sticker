@@ -1,7 +1,7 @@
 import type { Lang } from '../lib/lang.ts'
 
 const ja = {
-  appTitle: 'Quiz Challenge',
+  appTitle: 'AWS Quiz Challenge',
   startDesc: 'AWS資格の勉強に挑戦して<br>オリジナルステッカーをゲットしよう!',
   startButton: 'チャレンジ開始 🚀',
   rankingLink: 'ランキングを見る',
@@ -100,7 +100,7 @@ const ja = {
 export type Strings = typeof ja
 
 const en: Strings = {
-  appTitle: 'Quiz Challenge',
+  appTitle: 'AWS Quiz Challenge',
   startDesc: 'Study for your AWS certification and<br>earn your own original sticker!',
   startButton: 'Start the challenge 🚀',
   rankingLink: 'View the ranking',
@@ -198,7 +198,7 @@ const en: Strings = {
 }
 
 const zh: Strings = {
-  appTitle: 'Quiz Challenge',
+  appTitle: 'AWS Quiz Challenge',
   startDesc: '学习AWS认证知识,<br>赢取专属原创贴纸!',
   startButton: '开始挑战 🚀',
   rankingLink: '查看排行榜',

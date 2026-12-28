@@ -13,7 +13,7 @@ const svgs = await Promise.all(items.map((i) => QRCode.toString(i.url, { type: '
 
 const card = (i, svg) => `
     <section class="slide">
-      <p class="brand">Quiz Sticker</p>
+      <p class="brand">AWS Quiz Challenge</p>
       <h2>${i.title.ja}<small>${i.title.en} / ${i.title.zh}</small></h2>
       <div class="qr">${svg.replace('<svg ', '<svg role="img" aria-label="QR ' + i.url + '" ')}</div>
       <p class="url">${i.url.replace(/^https:\/\//, '')}</p>
@@ -26,7 +26,7 @@ writeFileSync(new URL('../public/qr.html', import.meta.url), `<!doctype html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>Quiz Sticker QR</title>
+  <title>AWS Quiz Challenge QR</title>
   <style>
     :root { color-scheme: light; }
     html { scroll-snap-type: y mandatory; }
