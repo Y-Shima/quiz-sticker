@@ -66,17 +66,17 @@ questions:
     ja:
     - Amazon EC2
     - AWS Lambda
-    - Amazon Lightsail
+    - Amazon S3
     - AWS Fargate
     en:
     - Amazon EC2
     - AWS Lambda
-    - Amazon Lightsail
+    - Amazon S3
     - AWS Fargate
     zh:
     - Amazon EC2
     - AWS Lambda
-    - Amazon Lightsail
+    - Amazon S3
     - AWS Fargate
   correct: 0
   explanation:
@@ -7328,31 +7328,30 @@ questions:
   category: trivia
   difficulty: medium
   question:
-    ja: 同一リージョン内AZ間の一般的なレイテンシーは？
-    en: What is the typical latency between AZs in the same region?
-    zh: 同一区域内可用区之间的典型延迟是多少？
+    ja: AWSが説明する、同一リージョン内AZ間の通信遅延は？
+    en: How does AWS describe the network latency between AZs in the same region?
+    zh: AWS 所说的同一区域内可用区之间的网络延迟是多少？
   choices:
     ja:
-    - 2ミリ秒以下
-    - 50ミリ秒以下
-    - 100ミリ秒以下
-    - 500ミリ秒以下
+    - 1桁ミリ秒
+    - 数十ミリ秒
+    - 100〜500ミリ秒
+    - 1秒以上
     en:
-    - Under 2ms
-    - Under 50ms
-    - Under 100ms
-    - Under 500ms
+    - Single-digit milliseconds
+    - Tens of milliseconds
+    - 100 to 500 milliseconds
+    - One second or more
     zh:
-    - 低于2毫秒
-    - 低于50毫秒
-    - 低于100毫秒
-    - 低于500毫秒
+    - 个位数毫秒
+    - 几十毫秒
+    - 100至500毫秒
+    - 1秒以上
   correct: 0
   explanation:
-    ja: 同一リージョン内のAZ間は低レイテンシー（一般的に2ミリ秒以下）で接続されています。
-    en: AZs within the same region are connected with low latency, typically under
-      2ms.
-    zh: 同一区域内的可用区通过低延迟连接，通常低于2毫秒。
+    ja: AZ同士は高帯域・低遅延の専用ファイバーで接続され、同期レプリケーションが可能な1桁ミリ秒の遅延です。
+    en: AZs are connected by high-bandwidth, low-latency dedicated fiber, with single-digit millisecond latency that supports synchronous replication.
+    zh: 可用区之间通过高带宽、低延迟的专用光纤连接，延迟为个位数毫秒，支持同步复制。
 - id: q316
   category: trivia
   difficulty: easy
