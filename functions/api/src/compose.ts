@@ -21,6 +21,8 @@ const W = 896
 const H = 1200
 const FEET_Y = 850
 const MAX_CHAR_H = 650
+const PANEL_BOTTOM = 1080 // bottom edge of the coloured panel (see scripts/make-panels.py)
+const LINE_GAP = 14 // between the rank line and the name
 const EVENT_NAME = 'QUIZ STICKER'
 
 /** Size of one font pixel for the rank line and the name, so that short text is bigger (coarser). */
@@ -61,19 +63,36 @@ export async function composeSticker(opts: { characterPng: Buffer; charClass: Ch
   ctx.drawImage(sc, box.x, box.y, box.w, box.h, Math.round((W - dw) / 2), FEET_Y - dh, dw, dh)
 
   // text, drawn at the final size with whole-pixel font dots
-  ctx.textBaseline = 'top'
+  ctx.textBaseline = 'alphabetic'
   ctx.textAlign = 'center'
-  const text = (t: string, top: number, p: number, color: string) => {
-    ctx.font = `${8 * p}px PressStart2P`
-    ctx.fillStyle = color
-    ctx.fillText(t, W / 2, top)
-  }
   const label = opts.rank
   const lp = rankPixel(label)
-  const top = 866
-  text(label, top, lp, '#fff')
-  text(opts.name, top + 8 * lp + 14, namePixel(opts.name), '#fff')
-  text(EVENT_NAME, 1108, 8, '#000')
+  const np = namePixel(opts.name)
+  const ink = (t: string, p: number) => {
+    ctx.font = `${8 * p}px PressStart2P`
+    const m = ctx.measureText(t)
+    return { ascent: m.actualBoundingBoxAscent, descent: m.actualBoundingBoxDescent }
+  }
+  const li = ink(label, lp)
+  const ni = ink(opts.name, np)
+  // The rank and the name are centred between the character's feet and the bottom of the panel,
+  // so the space above the text equals the space below it.
+  const block = li.ascent + li.descent + LINE_GAP + ni.ascent + ni.descent
+  const gap = Math.max(0, (PANEL_BOTTOM - FEET_Y - block) / 2)
+  const labelTop = FEET_Y + gap
+  const nameTop = labelTop + li.ascent + li.descent + LINE_GAP
+  const text = (t: string, inkTop: number, ascent: number, p: number, color: string) => {
+    ctx.font = `${8 * p}px PressStart2P`
+    ctx.fillStyle = color
+    ctx.fillText(t, W / 2, Math.round(inkTop + ascent))
+  }
+  text(label, labelTop, li.ascent, lp, '#fff')
+  text(opts.name, nameTop, ni.ascent, np, '#fff')
+  ctx.font = `${8 * 8}px PressStart2P`
+  ctx.fillStyle = '#000'
+  ctx.textBaseline = 'top'
+  ctx.fillText(EVENT_NAME, W / 2, 1108)
+
   // a small JPEG for the ranking list (the full PNG is about 400 KB)
   const thumb = createCanvas(336, 450)
   const tctx = thumb.getContext('2d')
