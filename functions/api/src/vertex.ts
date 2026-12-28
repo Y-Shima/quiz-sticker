@@ -57,15 +57,15 @@ async function callOnce(photoJpeg: Buffer, charClass: CharClass, rank: Rank): Pr
   return Buffer.from(part.inlineData.data, 'base64')
 }
 
-/** An empty response (e.g. safety filter) is retried once, a 429 up to twice. Other errors are thrown as they are. */
+/** An empty response (e.g. safety filter) is retried once, a 429 up to three times (4s, 8s, 16s). Other errors are thrown as they are. */
 export async function generateCharacter(photoJpeg: Buffer, charClass: CharClass, rank: Rank): Promise<Buffer> {
-  // 429 (quota) is not billed: wait a little and try once more, up to two times
+  // 429 (quota) is not billed: wait a little and try again, up to three times
   for (let attempt = 0; ; attempt++) {
     try {
       return await callOnce(photoJpeg, charClass, rank)
     } catch (e) {
-      if (e instanceof Error && e.message === 'vertex_429' && attempt < 2) {
-        await new Promise((r) => setTimeout(r, 4000 * (attempt + 1)))
+      if (e instanceof Error && e.message === 'vertex_429' && attempt < 3) {
+        await new Promise((r) => setTimeout(r, 4000 * 2 ** attempt))
         continue
       }
       if (e instanceof EmptyResponse && attempt < 1) continue
