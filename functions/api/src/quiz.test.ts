@@ -25,7 +25,6 @@ test('start returns 5 questions with no answers or explanations', () => {
   const r = startQuiz(pool, 'ja', S)
   assert.equal(r.questions.length, 5)
   assert.equal(new Set(r.questions.map((q) => q.id)).size, 5)
-  assert.ok(r.questions.every((q) => typeof q.trivia === 'boolean'))
   const json = JSON.stringify(r.questions)
   assert.ok(!json.includes('correct') && !json.includes('explanation') && !/E\d/.test(json))
   for (const q of r.questions) assert.equal(q.choices.length, 4)

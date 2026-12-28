@@ -44,8 +44,6 @@ const ja = {
   createSticker: '✨ ステッカーを作成する',
   playAgain: 'もう一度あそぶ',
 
-  triviaBadge: '💡 トリビア',
-  triviaNote: '勉強の合間のおまけ問題です。試験には出ませんが、サービスの背景を知ると覚えやすくなります。',
   statusChecking: '確認中...',
 
   consentTitle: '撮影の前に',
@@ -145,8 +143,6 @@ const en: Strings = {
   createSticker: '✨ Make my sticker',
   playAgain: 'Play again',
 
-  triviaBadge: '💡 Trivia',
-  triviaNote: 'A bonus question for a break. It is not on the exam, but knowing the background of a service can help you remember it.',
   statusChecking: 'Checking...',
 
   consentTitle: 'Before you take a photo',
@@ -245,8 +241,6 @@ const zh: Strings = {
   createSticker: '✨ 制作贴纸',
   playAgain: '再玩一次',
 
-  triviaBadge: '💡 冷知识',
-  triviaNote: '学习间隙的趣味题。不会出现在考试中,但了解服务背景有助于记忆。',
   statusChecking: '确认中...',
 
   consentTitle: '拍照之前',

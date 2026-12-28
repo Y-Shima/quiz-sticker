@@ -61,7 +61,6 @@ export function startQuiz(pool: Question[], lang: Lang, secret: string, rnd: () 
     id: p.id,
     question: p.question[lang],
     choices: q[i].order.map((o) => p.choices[lang][o]),
-    trivia: p.category === 'trivia', // shown with a "trivia" badge: not part of the exam scope
   }))
   return { token, questions }
 }

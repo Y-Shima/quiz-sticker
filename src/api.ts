@@ -2,7 +2,7 @@ import type { Lang } from './lib/lang.ts'
 
 const BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
 
-export interface QuizQuestion { id: string; question: string; choices: string[]; trivia: boolean }
+export interface QuizQuestion { id: string; question: string; choices: string[] }
 export interface StartResponse { token: string; questions: QuizQuestion[] }
 export interface AnswerResponse { correct: boolean; correctIndex: number; explanation: string }
 export type Rank = 'BEGINNER' | 'DEVELOPER' | 'EXPERT'
